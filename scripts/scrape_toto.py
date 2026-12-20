@@ -24,6 +24,38 @@ TOTO_URLS = [
 MAS_TBILL_URL = "https://www.mas.gov.sg/bonds-and-bills/singapore-government-t-bills"
 MAS_SSB_URL = "https://www.mas.gov.sg/bonds-and-bills/singapore-savings-bonds"
 
+# SGX stock IDs mapped to Yahoo Finance tickers for previous week's market-close price
+SGX_TICKERS = {
+    "dbs": "D05.SI",
+    "ocbc": "O39.SI",
+    "uob": "U11.SI",
+    "singtel": "Z74.SI",
+    "sia": "C6L.SI",
+    "sgx": "S68.SI",
+    "keppel": "BN4.SI",
+    "ste": "S63.SI",
+    "sci": "U96.SI",
+    "wilmar": "F34.SI",
+    "cict": "C38U.SI",
+    "kdcreit": "AJBU.SI",
+    "clar": "A17U.SI",
+    "mlt": "M44U.SI",
+    "mit": "ME8U.SI",
+    "fct": "J69U.SI",
+    "flct": "BUOU.SI",
+    "suntec": "T82U.SI",
+    "cli": "9CI.SI",
+    "cdl": "C09.SI",
+    "uol": "U14.SI",
+    "genting": "G13.SI",
+    "venture": "V03.SI",
+    "shengsiong": "OV8.SI",
+    "netlink": "CJLU.SI",
+    "comfort": "C52.SI",
+    "thaibev": "Y92.SI",
+    "yzj": "BS6.SI",
+}
+
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -190,6 +222,53 @@ def parse_mas_ssb(existing_ssb: dict) -> dict:
     return ssb
 
 
+def fetch_sgx_prev_week_closes(existing_prices: dict) -> dict:
+    """
+    Fetches the last-close price from the previous calendar week (Mon-Sun in SGT)
+    for each SGX ticker using Yahoo Finance's public v8 chart endpoint.
+    Falls back to existing_prices for any ticker that fails.
+    """
+    prices = dict(existing_prices)
+    now_sgt = datetime.now(SGT)
+    # Start of the current week (Monday 00:00 SGT)
+    start_of_this_week = (now_sgt - timedelta(days=now_sgt.weekday())).replace(
+        hour=0, minute=0, second=0, microsecond=0
+    )
+
+    for stock_id, ticker in SGX_TICKERS.items():
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range=1mo&interval=1d"
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=15)
+            resp.raise_for_status()
+            data = resp.json()
+            result = data["chart"]["result"][0]
+            timestamps = result.get("timestamp") or []
+            closes = result.get("indicators", {}).get("quote", [{}])[0].get("close") or []
+
+            # Pick the most recent valid close strictly before start of the current week
+            selected_close = None
+            for ts, close in zip(timestamps, closes):
+                if close is None:
+                    continue
+                dt_sgt = datetime.fromtimestamp(ts, tz=SGT)
+                if dt_sgt < start_of_this_week:
+                    selected_close = float(close)
+
+            # Fallback to latest valid close if no pre-week point was returned
+            if selected_close is None:
+                for close in reversed(closes):
+                    if close is not None:
+                        selected_close = float(close)
+                        break
+
+            if selected_close and selected_close > 0:
+                prices[stock_id] = round(selected_close, 2)
+        except Exception as exc:
+            print(f"Warning: failed to fetch SGX close for {ticker}: {exc}")
+
+    return prices
+
+
 def main():
     existing = load_existing()
     now_sgt = datetime.now(SGT)
@@ -230,6 +309,12 @@ def main():
     new_ssb = parse_mas_ssb(existing.get("ssb", {}))
     if new_ssb and new_ssb != existing.get("ssb"):
         payload["ssb"] = new_ssb
+        changed = True
+
+    # 4. Fetch SGX previous-week market-close prices
+    new_sgx = fetch_sgx_prev_week_closes(existing.get("sgxPrices", {}))
+    if new_sgx and new_sgx != existing.get("sgxPrices"):
+        payload["sgxPrices"] = new_sgx
         changed = True
 
     if not changed:
