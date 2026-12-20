@@ -250,8 +250,13 @@
           <span class="font-bold text-stone-500">Your take-home:</span>
           <span id="takeHomeDisplay" class="font-black text-ink text-base tabular-nums font-mono">$2,500,000</span>
         </div>
-        <div id="breakdownMath" class="text-xs text-stone-500 font-mono bg-stone-50 px-2.5 py-1 rounded-lg border border-stone-200/70">
-          $2,500,000 ÷ 1 winner
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="absdBadge" class="hidden text-xs font-bold text-crimson bg-red-50 px-2.5 py-1 rounded-lg border border-red-200 tabular-nums">
+            ABSD: +$0
+          </div>
+          <div id="breakdownMath" class="text-xs text-stone-500 font-mono bg-stone-50 px-2.5 py-1 rounded-lg border border-stone-200/70">
+            $2,500,000 ÷ 1 winner
+          </div>
         </div>
       </div>
     </section>
@@ -296,6 +301,10 @@
           <div class="flex justify-between">
             <span>TAKE-HOME PRIZE</span>
             <span class="font-bold tabular-nums" id="receiptPrize">$0</span>
+          </div>
+          <div id="receiptAbsdRow" class="hidden flex justify-between text-crimson">
+            <span id="receiptAbsdLabel">ABSD (SC RATES)</span>
+            <span class="font-bold tabular-nums" id="receiptAbsd">+$0</span>
           </div>
           <div class="flex justify-between">
             <span>TOTAL SPENT</span>
@@ -390,11 +399,15 @@
       { id: 'civic', name: 'Honda Civic e:HEV', price: 215000 },
       { id: 'modely', name: 'Tesla Model Y', price: 218000 },
       { id: 'audi-a3', name: 'Audi A3 Sedan', price: 229000 },
+      { id: 'cx60', name: 'Mazda CX-60', price: 245888 },
       { id: 'bmw318', name: 'BMW 318i', price: 278000 },
+      { id: 'alphard', name: 'Toyota Alphard Hybrid', price: 335000 },
       { id: 'glc300', name: 'Mercedes-Benz GLC 300', price: 365000 },
       { id: 'e200', name: 'Mercedes-Benz E200', price: 375000 },
       { id: 'macan', name: 'Porsche Macan', price: 425000 },
+      { id: 'm3', name: 'BMW M3 Competition', price: 545000 },
       { id: '911', name: 'Porsche 911 Carrera', price: 690000 },
+      { id: 'urus', name: 'Lamborghini Urus SE', price: 1020000 },
       { id: 'db12', name: 'Aston Martin DB12', price: 1050000 },
       { id: 'roma', name: 'Ferrari Roma', price: 1180000 },
       { id: 'revuelto', name: 'Lamborghini Revuelto', price: 2750000 },
@@ -402,40 +415,77 @@
     ];
 
     const LANDED_TYPES = [
+      { id: 'cluster', name: 'Cluster House / Strata Terrace', basePrice: 2800000 },
       { id: 'inter-terrace', name: 'Inter-Terrace', basePrice: 3800000 },
       { id: 'corner-terrace', name: 'Corner Terrace', basePrice: 4900000 },
       { id: 'semi-d', name: 'Semi-Detached', basePrice: 6800000 },
+      { id: 'large-semi-d', name: 'Large Semi-D / Pair', basePrice: 8800000 },
+      { id: 'shophouse', name: 'Conservation Shophouse', basePrice: 11500000 },
       { id: 'bungalow', name: 'Detached Bungalow', basePrice: 12500000 },
+      { id: 'villa', name: 'Sentosa / Waterfront Villa', basePrice: 18000000 },
       { id: 'gcb', name: 'Good Class Bungalow (GCB)', basePrice: 32000000 }
     ];
 
     const LANDED_AREAS = [
-      { id: 'ocr-north', name: 'North (Sembawang / Seletar)', mult: 0.85 },
-      { id: 'ocr-west', name: 'West (Clementi / Bukit Batok)', mult: 0.90 },
-      { id: 'ocr-east', name: 'East (Bedok / Tanah Merah / Loyang)', mult: 0.95 },
-      { id: 'rcr-ne', name: 'Serangoon Gardens / Kovan (D19)', mult: 1.00 },
-      { id: 'rcr-central', name: 'Bishan / Braddell Heights (D13/D20)', mult: 1.08 },
-      { id: 'rcr-east', name: 'East Coast / Katong / Siglap (D15)', mult: 1.15 },
-      { id: 'ccr-bt', name: 'Bukit Timah / Holland (D10/D11)', mult: 1.28 },
-      { id: 'ccr-sentosa', name: 'Sentosa Cove (D04)', mult: 1.35 },
-      { id: 'nassim', name: 'Prime GCB (Nassim / Cluny / Bishopsgate)', mult: 1.50 }
+      { id: 'd01', name: 'D01 — Raffles Place / Marina / Cecil', mult: 1.38 },
+      { id: 'd02', name: 'D02 — Anson / Tanjong Pagar', mult: 1.32 },
+      { id: 'd03', name: 'D03 — Queenstown / Tiong Bahru', mult: 1.12 },
+      { id: 'd04', name: 'D04 — Telok Blangah / HarbourFront / Sentosa', mult: 1.35 },
+      { id: 'd05', name: 'D05 — Pasir Panjang / Clementi', mult: 0.96 },
+      { id: 'd06', name: 'D06 — High Street / Beach Road', mult: 1.28 },
+      { id: 'd07', name: 'D07 — Middle Road / Golden Mile', mult: 1.22 },
+      { id: 'd08', name: 'D08 — Little India / Farrer Park', mult: 1.05 },
+      { id: 'd09', name: 'D09 — Orchard / Cairnhill / River Valley', mult: 1.48 },
+      { id: 'd10', name: 'D10 — Bukit Timah / Holland / Tanglin', mult: 1.50 },
+      { id: 'd11', name: 'D11 — Novena / Thomson / Watten Estate', mult: 1.36 },
+      { id: 'd12', name: 'D12 — Balestier / Toa Payoh / Serangoon', mult: 1.08 },
+      { id: 'd13', name: 'D13 — MacPherson / Braddell / Potong Pasir', mult: 1.06 },
+      { id: 'd14', name: 'D14 — Geylang / Eunos / Paya Lebar', mult: 1.02 },
+      { id: 'd15', name: 'D15 — Katong / Joo Chiat / East Coast', mult: 1.18 },
+      { id: 'd16', name: 'D16 — Bedok / Upper East Coast / Eastwood', mult: 0.98 },
+      { id: 'd17', name: 'D17 — Loyang / Changi', mult: 0.90 },
+      { id: 'd18', name: 'D18 — Tampines / Pasir Ris', mult: 0.92 },
+      { id: 'd19', name: 'D19 — Serangoon Garden / Hougang / Punggol', mult: 1.02 },
+      { id: 'd20', name: 'D20 — Bishan / Ang Mo Kio', mult: 1.10 },
+      { id: 'd21', name: 'D21 — Upper Bukit Timah / Clementi Park', mult: 1.22 },
+      { id: 'd22', name: 'D22 — Jurong / Boon Lay', mult: 0.88 },
+      { id: 'd23', name: 'D23 — Hillview / Dairy Farm / Bukit Panjang', mult: 0.94 },
+      { id: 'd24', name: 'D24 — Lim Chu Kang / Tengah', mult: 0.80 },
+      { id: 'd25', name: 'D25 — Kranji / Woodlands', mult: 0.84 },
+      { id: 'd26', name: 'D26 — Upper Thomson / Springleaf', mult: 0.96 },
+      { id: 'd27', name: 'D27 — Yishun / Sembawang', mult: 0.85 },
+      { id: 'd28', name: 'D28 — Seletar / Yio Chu Kang', mult: 0.92 }
     ];
 
     const SGX_STOCKS = [
-      { id: 'dbs', name: 'DBS Group (D05)', yieldPct: 5.2 },
-      { id: 'ocbc', name: 'OCBC Bank (O39)', yieldPct: 5.4 },
-      { id: 'uob', name: 'UOB (U11)', yieldPct: 5.1 },
-      { id: 'singtel', name: 'Singtel (Z74)', yieldPct: 5.0 },
-      { id: 'cict', name: 'CICT REIT (C38U)', yieldPct: 5.5 },
-      { id: 'clar', name: 'CapLand Ascendas (A17U)', yieldPct: 5.6 },
-      { id: 'mlt', name: 'Mapletree Log (M44U)', yieldPct: 6.2 },
-      { id: 'keppel', name: 'Keppel (BN4)', yieldPct: 5.1 },
-      { id: 'ste', name: 'ST Engineering (S63)', yieldPct: 3.6 },
-      { id: 'sia', name: 'Singapore Airlines (C6L)', yieldPct: 5.8 },
-      { id: 'sci', name: 'Sembcorp Ind (U96)', yieldPct: 3.2 },
-      { id: 'wilmar', name: 'Wilmar Intl (F34)', yieldPct: 5.3 },
-      { id: 'genting', name: 'Genting SG (G13)', yieldPct: 4.8 },
-      { id: 'venture', name: 'Venture Corp (V03)', yieldPct: 5.7 }
+      { id: 'dbs', name: 'DBS Group (D05)', sharePrice: 59.30, yieldPct: 5.5 },
+      { id: 'ocbc', name: 'OCBC Bank (O39)', sharePrice: 24.34, yieldPct: 4.8 },
+      { id: 'uob', name: 'UOB (U11)', sharePrice: 33.51, yieldPct: 5.4 },
+      { id: 'singtel', name: 'Singtel (Z74)', sharePrice: 4.20, yieldPct: 5.0 },
+      { id: 'sia', name: 'Singapore Airlines (C6L)', sharePrice: 6.74, yieldPct: 5.5 },
+      { id: 'sgx', name: 'SGX Group (S68)', sharePrice: 20.05, yieldPct: 2.1 },
+      { id: 'keppel', name: 'Keppel (BN4)', sharePrice: 8.50, yieldPct: 4.5 },
+      { id: 'ste', name: 'ST Engineering (S63)', sharePrice: 8.96, yieldPct: 2.1 },
+      { id: 'sci', name: 'Sembcorp Ind (U96)', sharePrice: 6.35, yieldPct: 3.2 },
+      { id: 'wilmar', name: 'Wilmar Intl (F34)', sharePrice: 2.83, yieldPct: 5.2 },
+      { id: 'cict', name: 'CICT REIT (C38U)', sharePrice: 2.44, yieldPct: 4.9 },
+      { id: 'kdcreit', name: 'Keppel DC REIT (AJBU)', sharePrice: 2.32, yieldPct: 4.9 },
+      { id: 'clar', name: 'CapLand Ascendas (A17U)', sharePrice: 2.72, yieldPct: 5.6 },
+      { id: 'mlt', name: 'Mapletree Log (M44U)', sharePrice: 1.30, yieldPct: 5.6 },
+      { id: 'mit', name: 'Mapletree Ind (ME8U)', sharePrice: 2.28, yieldPct: 5.9 },
+      { id: 'fct', name: 'Frasers Centrepoint (J69U)', sharePrice: 2.18, yieldPct: 5.5 },
+      { id: 'flct', name: 'Frasers Log & Com (BUOU)', sharePrice: 0.96, yieldPct: 6.8 },
+      { id: 'suntec', name: 'Suntec REIT (T82U)', sharePrice: 1.24, yieldPct: 5.3 },
+      { id: 'cli', name: 'CapitaLand Inv (9CI)', sharePrice: 2.85, yieldPct: 4.2 },
+      { id: 'cdl', name: 'City Developments (C09)', sharePrice: 5.35, yieldPct: 2.3 },
+      { id: 'uol', name: 'UOL Group (U14)', sharePrice: 5.70, yieldPct: 3.2 },
+      { id: 'genting', name: 'Genting SG (G13)', sharePrice: 0.78, yieldPct: 4.8 },
+      { id: 'venture', name: 'Venture Corp (V03)', sharePrice: 13.40, yieldPct: 5.6 },
+      { id: 'shengsiong', name: 'Sheng Siong (OV8)', sharePrice: 1.65, yieldPct: 3.9 },
+      { id: 'netlink', name: 'NetLink NBN (CJLU)', sharePrice: 0.90, yieldPct: 5.9 },
+      { id: 'comfort', name: 'ComfortDelGro (C52)', sharePrice: 1.48, yieldPct: 5.2 },
+      { id: 'thaibev', name: 'Thai Beverage (Y92)', sharePrice: 0.54, yieldPct: 4.4 },
+      { id: 'yzj', name: 'Yangzijiang Shipbldg (BS6)', sharePrice: 2.95, yieldPct: 4.1 }
     ];
 
     const TBILL_TENORS = [
@@ -502,10 +552,12 @@
       { id: 'gmt-pepsi', name: 'Rolex GMT-Master II (Pepsi)', price: 17350 },
       { id: 'ym40', name: 'Rolex Yacht-Master 40 (Rolesium)', price: 18400 },
       { id: 'daytona', name: 'Rolex Cosmograph Daytona', price: 23200 },
+      { id: 'calatrava', name: 'Patek Philippe Calatrava (6119R)', price: 46800 },
       { id: 'overseas', name: 'Vacheron Constantin Overseas', price: 37500 },
       { id: 'royaloak', name: 'AP Royal Oak Selfwinding', price: 41500 },
       { id: 'nautilus', name: 'Patek Philippe Nautilus (5811/1G)', price: 53000 },
-      { id: 'daydate', name: 'Rolex Day-Date 40 (Gold)', price: 62500 }
+      { id: 'daydate', name: 'Rolex Day-Date 40 (Gold)', price: 62500 },
+      { id: 'rm011', name: 'Richard Mille RM 67-01', price: 295000 }
     ];
 
     const CONCERT_OPTIONS = [
@@ -519,6 +571,8 @@
       { id: 'bp-vip', name: 'BLACKPINK — VIP Soundcheck', price: 428 },
       { id: 'cp-cat1', name: 'Coldplay — Cat 1', price: 298 },
       { id: 'cp-vip', name: 'Coldplay — Ultimate Spheres VIP', price: 1098 },
+      { id: 'ed-cat1', name: 'Ed Sheeran — Cat 1', price: 288 },
+      { id: 'olivia-cat1', name: 'Olivia Rodrigo — Cat 1', price: 298 },
       { id: 'jj-cat1', name: 'JJ Lin — Cat 1', price: 358 },
       { id: 'jc-cat1', name: 'Jay Chou — Cat 1', price: 388 }
     ];
@@ -528,6 +582,7 @@
       { id: 'zouk-std', name: 'Zouk — Main Room Sofa', price: 1500 },
       { id: 'yang', name: 'Yang Club — Dancefloor Table', price: 1600 },
       { id: 'capital', name: 'Capital Lounge — Table', price: 1800 },
+      { id: 'phuture', name: 'Phuture — Booth Table', price: 1400 },
       { id: 'celavi', name: 'CÉ LA VI — SkyBar Table', price: 2500 },
       { id: 'avenue', name: 'Avenue — Booth Min. Spend', price: 3000 },
       { id: 'marquee-std', name: 'Marquee — Dancefloor Table', price: 3500 },
@@ -594,18 +649,34 @@
     ];
 
     const CONDO_DISTRICTS = [
-      { id: 'd25', name: 'D25/D27 OCR — Woodlands/Yishun', psf: 1580 },
-      { id: 'd22', name: 'D22 OCR — Jurong Lake District', psf: 1780 },
-      { id: 'd16', name: 'D16 OCR — Bedok/Upper East Coast', psf: 1820 },
-      { id: 'd19', name: 'D19/D18 OCR — Tampines/Hougang', psf: 1850 },
-      { id: 'd14', name: 'D14 RCR — Paya Lebar/Geylang', psf: 2150 },
-      { id: 'd20', name: 'D20 RCR — Bishan/Ang Mo Kio', psf: 2250 },
-      { id: 'd04', name: 'D04 — Sentosa Cove', psf: 2250 },
-      { id: 'd15', name: 'D15 RCR — East Coast/Marine Parade', psf: 2350 },
-      { id: 'd03', name: 'D03/D12 RCR — Queenstown/Bishan', psf: 2450 },
-      { id: 'd11', name: 'D11 CCR — Novena/Newton', psf: 2850 },
-      { id: 'd01', name: 'D01/D02 CCR — CBD/Marina Bay', psf: 2980 },
-      { id: 'd09', name: 'D09/D10 CCR — Orchard/Bukit Timah', psf: 3150 }
+      { id: 'd01', name: 'D01 — Raffles Place / Marina / Cecil', psf: 3050 },
+      { id: 'd02', name: 'D02 — Anson / Tanjong Pagar', psf: 2920 },
+      { id: 'd03', name: 'D03 — Queenstown / Tiong Bahru', psf: 2480 },
+      { id: 'd04', name: 'D04 — Telok Blangah / HarbourFront / Sentosa', psf: 2280 },
+      { id: 'd05', name: 'D05 — Pasir Panjang / Clementi', psf: 2180 },
+      { id: 'd06', name: 'D06 — High Street / Beach Road', psf: 2780 },
+      { id: 'd07', name: 'D07 — Middle Road / Golden Mile', psf: 2680 },
+      { id: 'd08', name: 'D08 — Little India / Farrer Park', psf: 2150 },
+      { id: 'd09', name: 'D09 — Orchard / Cairnhill / River Valley', psf: 3180 },
+      { id: 'd10', name: 'D10 — Bukit Timah / Holland / Tanglin', psf: 3080 },
+      { id: 'd11', name: 'D11 — Novena / Thomson / Watten Estate', psf: 2820 },
+      { id: 'd12', name: 'D12 — Balestier / Toa Payoh / Serangoon', psf: 2350 },
+      { id: 'd13', name: 'D13 — MacPherson / Braddell / Potong Pasir', psf: 2220 },
+      { id: 'd14', name: 'D14 — Geylang / Eunos / Paya Lebar', psf: 2150 },
+      { id: 'd15', name: 'D15 — Katong / Joo Chiat / East Coast', psf: 2380 },
+      { id: 'd16', name: 'D16 — Bedok / Upper East Coast / Eastwood', psf: 1850 },
+      { id: 'd17', name: 'D17 — Loyang / Changi', psf: 1620 },
+      { id: 'd18', name: 'D18 — Tampines / Pasir Ris', psf: 1880 },
+      { id: 'd19', name: 'D19 — Serangoon Garden / Hougang / Punggol', psf: 1840 },
+      { id: 'd20', name: 'D20 — Bishan / Ang Mo Kio', psf: 2250 },
+      { id: 'd21', name: 'D21 — Upper Bukit Timah / Clementi Park', psf: 2180 },
+      { id: 'd22', name: 'D22 — Jurong / Boon Lay', psf: 1780 },
+      { id: 'd23', name: 'D23 — Hillview / Dairy Farm / Bukit Panjang', psf: 1820 },
+      { id: 'd24', name: 'D24 — Lim Chu Kang / Tengah', psf: 1520 },
+      { id: 'd25', name: 'D25 — Kranji / Woodlands', psf: 1580 },
+      { id: 'd26', name: 'D26 — Upper Thomson / Springleaf', psf: 1920 },
+      { id: 'd27', name: 'D27 — Yishun / Sembawang', psf: 1600 },
+      { id: 'd28', name: 'D28 — Seletar / Yio Chu Kang', psf: 1720 }
     ];
 
     const CONDO_SIZES = [
@@ -677,7 +748,7 @@
         category: 'Property & Cars',
         emoji: '🚗',
         name: 'Your Garage (Incl. COE)',
-        subtext: 'Sorted lowest to highest. Add as many cars as you want (no ABSD on cars).',
+        subtext: 'Sorted lowest to highest. Add as many cars as you want.',
         refLabel: 'COE Ref ↗',
         refUrl: 'https://onemotoring.lta.gov.sg/'
       },
@@ -686,10 +757,10 @@
         type: 'sgx',
         category: 'Investments & Income',
         emoji: '🏦',
-        name: 'SGX Blue-Chip Shares ($100k lot)',
-        subtext: 'Toggle stock to see live estimated yield.',
-        price: 100000,
-        quickBuys: [5, 10, 'MAX'],
+        name: 'SGX Blue-Chip Shares (100-share lot)',
+        subtext: '1 board lot = 100 shares. Toggle stock to see share price & yield.',
+        price: 5900,
+        quickBuys: [10, 50, 'MAX'],
         refLabel: 'SGX Ref ↗',
         refUrl: 'https://www.sgx.com/'
       },
@@ -722,11 +793,12 @@
         type: 'standard',
         category: 'Investments & Income',
         emoji: '🇸🇬',
-        name: 'Singapore Savings Bonds ($50k)',
-        subtext: 'SBJAN27 (GX27010V): 2.22% p.a. 10-yr avg (Yr 1: 1.87% → Yr 10: 2.64%). Renewed monthly · $200k cap.',
-        price: 50000,
-        monthlyDividend: 92.50,
-        quickBuys: [1, 4, 'MAX'],
+        name: 'Singapore Savings Bonds ($500 block)',
+        subtext: 'SBJAN27 (GX27010V): 2.22% p.a. 10-yr avg (Yr 1: 1.87% → Yr 10: 2.64%). Renewed monthly · $200k max cap (400 blocks).',
+        price: 500,
+        maxQty: 400,
+        monthlyDividend: 0.925,
+        quickBuys: [20, 100, 'MAX'],
         refLabel: 'MAS Ref ↗',
         refUrl: 'https://www.mas.gov.sg/bonds-and-bills/singapore-savings-bonds'
       },
@@ -887,7 +959,7 @@
         category: 'Everyday SG',
         emoji: '🎫',
         name: 'TOTO Ticket',
-        subtext: 'Roll it right back into the dream (Ordinary to System 12).',
+        subtext: 'Roll it right back into the dream.',
         refLabel: 'Ref ↗',
         refUrl: 'https://www.singaporepools.com.sg/'
       }
@@ -903,13 +975,15 @@
       quantities: {},
       cars: [{ id: 1, modelId: 'atto3' }],
       nextCarId: 2,
+      sgxHoldings: [{ id: 1, stockId: 'dbs', lots: 1 }],
+      nextSgxId: 2,
       selections: {
         'hdb-town': 'tampines',
         'hdb-type': '4rm',
         'condo-dist': 'd15',
         'condo-size': '3br',
         'landed-type': 'inter-terrace',
-        'landed-area': 'rcr-east',
+        'landed-area': 'd15',
         'sgx-stock': 'dbs',
         'tbill-tenor': '6m',
         'sq-dest': 'nrt',
@@ -999,7 +1073,11 @@
         }, 0);
       }
       if (item.type === 'sgx') {
-        return 100000;
+        return state.sgxHoldings.reduce((sum, h) => {
+          const stock = SGX_STOCKS.find(s => s.id === h.stockId) || SGX_STOCKS[0];
+          const lots = Math.max(0, Math.floor(Number(h.lots) || 0));
+          return sum + Math.round(stock.sharePrice * 100) * lots;
+        }, 0);
       }
       if (item.type === 'tbill') {
         return 50000;
@@ -1035,7 +1113,47 @@
     function getItemMonthlyDividend(item) {
       if (item.type === 'sgx') {
         const stock = SGX_STOCKS.find(s => s.id === state.selections['sgx-stock']) || SGX_STOCKS[0];
-        return (100000 * (stock.yieldPct / 100)) / 12;
+        return Math.round(stock.sharePrice * 100);
+      }
+      if (item.type === 'tbill') {
+        return 50000;
+      }
+      if (item.type === 'flight') {
+        const dest = SQ_DESTINATIONS.find(d => d.id === state.selections['sq-dest']) || SQ_DESTINATIONS[5];
+        const cls = SQ_CLASSES.find(c => c.id === state.selections['sq-class']) || SQ_CLASSES[2];
+        const nights = getFlightNights();
+        const airfare = Math.round((dest.econBase * cls.mult) / 10) * 10;
+        const hotel = dest.dailyHotel * nights;
+        return airfare + hotel;
+      }
+      if (item.type === 'watch') {
+        const w = WATCH_MODELS.find(x => x.id === state.selections['watch-model']) || WATCH_MODELS[4];
+        return w.price;
+      }
+      if (item.type === 'concert') {
+        const c = CONCERT_OPTIONS.find(x => x.id === state.selections['concert-opt']) || CONCERT_OPTIONS[0];
+        return c.price;
+      }
+      if (item.type === 'club') {
+        const cl = CLUB_TABLES.find(x => x.id === state.selections['club-opt']) || CLUB_TABLES[0];
+        return cl.price;
+      }
+      if (item.type === 'toto') {
+        const bet = TOTO_BET_TYPES.find(b => b.id === state.selections['toto-type']) || TOTO_BET_TYPES[0];
+        const draw = TOTO_DRAWS.find(d => d.id === state.selections['toto-draws']) || TOTO_DRAWS[0];
+        return bet.price * draw.count;
+      }
+      return item.price;
+    }
+
+    function getItemMonthlyDividend(item) {
+      if (item.type === 'sgx') {
+        return state.sgxHoldings.reduce((sum, h) => {
+          const stock = SGX_STOCKS.find(s => s.id === h.stockId) || SGX_STOCKS[0];
+          const lots = Math.max(0, Math.floor(Number(h.lots) || 0));
+          const lotPrice = stock.sharePrice * 100;
+          return sum + ((lotPrice * (stock.yieldPct / 100)) / 12) * lots;
+        }, 0);
       }
       if (item.type === 'tbill') {
         const tenor = TBILL_TENORS.find(t => t.id === state.selections['tbill-tenor']) || TBILL_TENORS[0];
@@ -1048,42 +1166,41 @@
       if (item.type === 'hdb') {
         const town = HDB_TOWNS.find(t => t.id === state.selections['hdb-town']) || HDB_TOWNS[0];
         const flat = HDB_TYPES.find(f => f.id === state.selections['hdb-type']) || HDB_TYPES[1];
-        return `Resale HDB: ${town.name} ${flat.name}`;
+        return `${town.name} ${flat.name} HDB`;
       }
       if (item.type === 'condo') {
         const dist = CONDO_DISTRICTS.find(d => d.id === state.selections['condo-dist']) || CONDO_DISTRICTS[0];
         const size = CONDO_SIZES.find(s => s.id === state.selections['condo-size']) || CONDO_SIZES[1];
-        const shortDist = dist.name.split('—')[0].trim();
-        const shortSize = size.name.split('(')[0].trim();
-        return `Condo: ${shortDist} · ${shortSize}`;
+        return `${dist.id.toUpperCase()} Condo (${size.name.split(' (')[0]})`;
       }
       if (item.type === 'landed') {
         const lType = LANDED_TYPES.find(t => t.id === state.selections['landed-type']) || LANDED_TYPES[0];
         const area = LANDED_AREAS.find(a => a.id === state.selections['landed-area']) || LANDED_AREAS[0];
-        const shortArea = area.name.split('(')[0].trim();
-        return `${lType.name} (${shortArea})`;
+        return `${lType.name} (${area.id.toUpperCase()})`;
       }
       if (item.type === 'cars') {
         const names = state.cars.map(slot => {
           const car = CAR_MODELS.find(c => c.id === slot.modelId) || CAR_MODELS[0];
           return car.name;
         });
-        return `Garage (${names.join(', ')})`;
+        return `Garage: ${names.join(', ')}`;
       }
       if (item.type === 'sgx') {
-        const stock = SGX_STOCKS.find(s => s.id === state.selections['sgx-stock']) || SGX_STOCKS[0];
-        return `${stock.name} ($100k lot)`;
+        const names = state.sgxHoldings.map(h => {
+          const stock = SGX_STOCKS.find(s => s.id === h.stockId) || SGX_STOCKS[0];
+          return `${h.lots} lot${h.lots === 1 ? '' : 's'} ${stock.name.split(' (')[0]}`;
+        });
+        return `SGX: ${names.join(', ')}`;
       }
       if (item.type === 'tbill') {
         const tenor = TBILL_TENORS.find(t => t.id === state.selections['tbill-tenor']) || TBILL_TENORS[0];
-        return `SG T-Bill ${tenor.label} ($50k)`;
+        return `SG T-Bill ${tenor.label}`;
       }
       if (item.type === 'flight') {
         const dest = SQ_DESTINATIONS.find(d => d.id === state.selections['sq-dest']) || SQ_DESTINATIONS[5];
         const cls = SQ_CLASSES.find(c => c.id === state.selections['sq-class']) || SQ_CLASSES[2];
         const nights = getFlightNights();
-        const durText = nights > 0 ? `${nights + 1}D${nights}N` : 'Flight only';
-        return `SQ ${cls.name} → ${dest.name} (${durText})`;
+        return `SQ ${cls.name} to ${dest.name}${nights > 0 ? ` (${nights}N)` : ''}`;
       }
       if (item.type === 'watch') {
         const w = WATCH_MODELS.find(x => x.id === state.selections['watch-model']) || WATCH_MODELS[4];
@@ -1103,6 +1220,61 @@
         return `TOTO ${bet.name} × ${draw.label}`;
       }
       return item.name;
+    }
+
+    function getABSDInfo() {
+      const propertyIds = ['hdb-resale', 'condo-sg', 'landed-sg'];
+      const units = [];
+
+      propertyIds.forEach(id => {
+        const qty = state.quantities[id] || 0;
+        if (qty > 0) {
+          const item = ITEMS.find(i => i.id === id);
+          const unitPrice = getItemPrice(item);
+          for (let i = 0; i < qty; i++) {
+            units.push({ id, name: getItemDisplayName(item), price: unitPrice });
+          }
+        }
+      });
+
+      const perItem = {};
+      if (units.length <= 1) {
+        return { totalAbsd: 0, propCount: units.length, breakdownText: '', perItem };
+      }
+
+      // Sort highest-to-lowest so buyer pays 0% on highest-value 1st property,
+      // 20% ABSD on 2nd, and 30% ABSD on 3rd+ (Singapore Citizen rates).
+      units.sort((a, b) => b.price - a.price);
+      let totalAbsd = 0;
+      let count20 = 0;
+      let count30 = 0;
+
+      units.forEach((u, idx) => {
+        if (!perItem[u.id]) perItem[u.id] = { amount: 0, rates: [] };
+        if (idx === 1) {
+          const tax = Math.round(u.price * 0.20);
+          totalAbsd += tax;
+          perItem[u.id].amount += tax;
+          perItem[u.id].rates.push('20%');
+          count20++;
+        } else if (idx >= 2) {
+          const tax = Math.round(u.price * 0.30);
+          totalAbsd += tax;
+          perItem[u.id].amount += tax;
+          perItem[u.id].rates.push('30%');
+          count30++;
+        }
+      });
+
+      const parts = [];
+      if (count20 > 0) parts.push(`${count20}×20%`);
+      if (count30 > 0) parts.push(`${count30}×30%`);
+      return {
+        totalAbsd,
+        propCount: units.length,
+        breakdownText: `ABSD (${parts.join(' + ')} SC): +${formatSGD(totalAbsd)}`,
+        perItem
+      };
     }
 
     function getTotals() {
@@ -1126,8 +1298,11 @@
         }
       });
 
+      const absd = getABSDInfo();
+      spent += absd.totalAbsd;
+
       const remaining = Math.round((takeHome - spent) * 100) / 100;
-      return { takeHome, spent, remaining, monthlyDividends };
+      return { takeHome, spent, remaining, monthlyDividends, absd };
     }
 
     // --- Live Data Sync (Optional ./data.json) ---
@@ -1174,11 +1349,20 @@
           const ssbItem = ITEMS.find(i => i.id === 'ssb');
           if (ssbItem) {
             if (data.ssb.note) ssbItem.subtext = data.ssb.note;
-            ssbItem.monthlyDividend = typeof data.ssb.monthly === 'number'
-              ? data.ssb.monthly
-              : Math.round(((50000 * (data.ssb.yieldPct / 100)) / 12) * 100) / 100;
+            ssbItem.monthlyDividend = Math.round(((500 * (data.ssb.yieldPct / 100)) / 12) * 1000) / 1000;
             shouldRerender = true;
           }
+        }
+
+        // Sync live SGX last-close share prices (from previous week's market close)
+        if (data.sgxPrices && typeof data.sgxPrices === 'object') {
+          SGX_STOCKS.forEach(stock => {
+            const incoming = data.sgxPrices[stock.id];
+            if (typeof incoming === 'number' && incoming > 0) {
+              stock.sharePrice = Math.round(incoming * 100) / 100;
+              shouldRerender = true;
+            }
+          });
         }
 
         if (shouldRerender) renderItemsGrid();
@@ -1276,25 +1460,75 @@
         `;
       }
       if (item.type === 'sgx') {
-        const stock = SGX_STOCKS.find(s => s.id === state.selections['sgx-stock']) || SGX_STOCKS[0];
-        const monthly = Math.round(getItemMonthlyDividend(item));
-        const quickBuys = item.quickBuys || [];
+        const basketQty = state.quantities['sgx-shares'] || 0;
+        const displayMult = basketQty > 0 ? basketQty : 1;
+        const usedIds = new Set(state.sgxHoldings.map(x => x.stockId));
+        const allUsed = state.sgxHoldings.length >= SGX_STOCKS.length;
+        const totalMonthly = getItemMonthlyDividend(item) * displayMult;
         return `
           <div class="mt-2.5 space-y-2">
-            <select data-select-key="sgx-stock" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
-              ${SGX_STOCKS.map(s => `<option value="${s.id}" ${s.id === state.selections['sgx-stock'] ? 'selected' : ''}>${s.name} — ~${s.yieldPct}% p.a.</option>`).join('')}
-            </select>
+            ${state.sgxHoldings.map(h => {
+              const stock = SGX_STOCKS.find(s => s.id === h.stockId) || SGX_STOCKS[0];
+              const displayedLots = h.lots * displayMult;
+              const lotPrice = Math.round(stock.sharePrice * 100);
+              const availableOptions = SGX_STOCKS.filter(s => s.id === h.stockId || !usedIds.has(s.id));
+              return `
+                <div class="flex items-center gap-1.5">
+                  <select data-sgx-stock="${h.id}" class="flex-1 min-w-0 px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-[11px] font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+                    ${availableOptions.map(s => `<option value="${s.id}" ${s.id === h.stockId ? 'selected' : ''}>${s.name} — $${s.sharePrice.toFixed(2)}/sh (~${s.yieldPct}%)</option>`).join('')}
+                  </select>
+                  <input type="number" min="1" step="1" value="${displayedLots}" data-sgx-lots="${h.id}" title="100-share lots (${formatSGD(lotPrice)}/lot)" class="w-14 px-1.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-center font-mono text-[11px] font-bold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30" />
+                  ${state.sgxHoldings.length > 1 ? `
+                    <button type="button" data-remove-sgx="${h.id}" class="remove-sgx-btn w-7 h-7 rounded-lg bg-stone-100 hover:bg-red-100 hover:text-crimson text-stone-500 font-bold text-xs transition shrink-0" title="Remove stock">×</button>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
             <div class="flex items-center justify-between gap-2">
-              <div class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border bg-amber-50/70 border-amber-200/80 text-amber-800 text-[10px] font-semibold truncate">
-                +${formatSGD(monthly)}/mo (${stock.yieldPct}% p.a.)
+              <div class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border bg-amber-50/70 border-amber-200/80 text-amber-800 text-[10px] font-semibold truncate" data-sgx-div-summary>
+                +${formatSGD(totalMonthly, 2)}/mo est. dividend
               </div>
-              <div class="flex items-center gap-1 shrink-0">
-                ${quickBuys.map(q => `
-                  <button type="button" data-quick-add="${q}" data-id="${item.id}" class="quick-buy-btn px-2 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-red-50 hover:border-crimson/40 hover:text-crimson active:scale-95 text-[10px] font-bold text-stone-600 transition">
-                    ${q === 'MAX' ? 'MAX' : `+${q}`}
-                  </button>
-                `).join('')}
+              <button type="button" id="addSgxBtn" ${allUsed ? 'disabled' : ''} class="py-1.5 px-2.5 rounded-lg border border-dashed border-stone-300 bg-stone-50/70 hover:bg-red-50 hover:border-crimson/40 hover:text-crimson disabled:opacity-40 disabled:pointer-events-none text-[10px] font-bold text-stone-600 transition shrink-0">
+                + Add Stock
+              </button>
+            </div>
+          </div>
+        `;
+      }
+      if (item.type === 'flight') {
+        const dest = SQ_DESTINATIONS.find(d => d.id === state.selections['sq-dest']) || SQ_DESTINATIONS[5];
+        const cls = SQ_CLASSES.find(c => c.id === state.selections['sq-class']) || SQ_CLASSES[2];
+        const nights = getFlightNights();
+        const airfare = Math.round((dest.econBase * cls.mult) / 10) * 10;
+        const hotel = dest.dailyHotel * nights;
+        return `
+          <div class="mt-2.5 space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Destination</label>
+                <select data-select-key="sq-dest" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+                  ${SQ_DESTINATIONS.map(d => `<option value="${d.id}" ${d.id === state.selections['sq-dest'] ? 'selected' : ''}>${d.name}</option>`).join('')}
+                </select>
               </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Cabin Class</label>
+                <select data-select-key="sq-class" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+                  ${SQ_CLASSES.map(c => `<option value="${c.id}" ${c.id === state.selections['sq-class'] ? 'selected' : ''}>${c.name}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Start Date</label>
+                <input type="date" data-select-key="sq-start" value="${state.selections['sq-start']}" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-[11px] font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">End Date (${nights > 0 ? nights + 'N' : 'Flight only'})</label>
+                <input type="date" data-select-key="sq-end" value="${state.selections['sq-end']}" min="${state.selections['sq-start']}" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-[11px] font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30" />
+              </div>
+            </div>
+            <div class="px-2.5 py-1.5 rounded-lg border bg-stone-50 border-stone-200/70 text-stone-600 text-[10px] font-semibold truncate">
+              Airfare: ${formatSGD(airfare)} · Hotel (${nights}N × ${formatSGD(dest.dailyHotel)}): ${formatSGD(hotel)}
             </div>
           </div>
         `;
@@ -1445,7 +1679,7 @@
         `;
       }
       const statText = item.monthlyDividend
-        ? `+${formatSGD(Math.round(item.monthlyDividend))}/mo per lot`
+        ? `+${formatSGD(item.monthlyDividend, item.monthlyDividend < 10 ? 2 : 0)}/mo per ${item.maxQty ? 'block' : 'lot'}${item.maxQty ? ` (Max ${item.maxQty})` : ''}`
         : (item.statChip || '');
       const quickBuys = item.quickBuys || [];
       return `
@@ -1471,17 +1705,23 @@
       `;
     }
 
-    function getSubtotalLineText(item, takeHome) {
+    function getSubtotalLineText(item, takeHome, absdInfo) {
       const qty = state.quantities[item.id] || 0;
       if (qty <= 0) return '$0 spent so far';
       const sub = getItemPrice(item) * qty;
-      const pct = takeHome > 0 ? Math.round((sub / takeHome) * 1000) / 10 : 0;
+      const itemAbsd = absdInfo && absdInfo.perItem && absdInfo.perItem[item.id] ? absdInfo.perItem[item.id] : null;
+      const totalWithAbsd = sub + (itemAbsd ? itemAbsd.amount : 0);
+      const pct = takeHome > 0 ? Math.round((totalWithAbsd / takeHome) * 1000) / 10 : 0;
+      if (itemAbsd && itemAbsd.amount > 0) {
+        return `Subtotal: ${formatSGD(sub)} + ABSD ${formatSGD(itemAbsd.amount)} (${itemAbsd.rates.join('+')}) = ${formatSGD(totalWithAbsd)}`;
+      }
       return `Subtotal: ${formatSGD(sub)} (${pct}% of prize)`;
     }
 
     function renderItemsGrid() {
       const grid = document.getElementById('itemsGrid');
       const { takeHome } = getPrizeInfo();
+      const absdInfo = getABSDInfo();
       const filtered = state.activeCategory === 'All'
         ? ITEMS
         : ITEMS.filter(i => i.category === state.activeCategory);
@@ -1517,7 +1757,7 @@
                 </a>
               </div>
               <div class="mt-1 text-[10px] font-medium tabular-nums ${qty > 0 ? 'text-stone-600' : 'text-stone-400'}" data-subtotal-for="${item.id}">
-                ${getSubtotalLineText(item, takeHome)}
+                ${getSubtotalLineText(item, takeHome, absdInfo)}
               </div>
             </div>
 
@@ -1546,8 +1786,10 @@
       grid.querySelectorAll('.qty-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = btn.dataset.id;
+          const item = ITEMS.find(i => i.id === id);
           const current = state.quantities[id] || 0;
-          const next = btn.dataset.action === 'inc' ? current + 1 : Math.max(0, current - 1);
+          let next = btn.dataset.action === 'inc' ? current + 1 : Math.max(0, current - 1);
+          if (item && item.maxQty) next = Math.min(item.maxQty, next);
           state.quantities[id] = next;
           const input = grid.querySelector(`[data-qty-input="${id}"]`);
           if (input) input.value = next;
@@ -1575,6 +1817,7 @@
             next = current + (Number(mode) || 0);
           }
 
+          if (item.maxQty) next = Math.min(item.maxQty, next);
           state.quantities[id] = next;
           const input = grid.querySelector(`[data-qty-input="${id}"]`);
           if (input) input.value = next;
@@ -1586,7 +1829,9 @@
       grid.querySelectorAll('[data-qty-input]').forEach(input => {
         const applyValue = () => {
           const id = input.dataset.qtyInput;
-          const parsed = Math.max(0, Math.floor(Number(input.value) || 0));
+          const item = ITEMS.find(i => i.id === id);
+          let parsed = Math.max(0, Math.floor(Number(input.value) || 0));
+          if (item && item.maxQty) parsed = Math.min(item.maxQty, parsed);
           state.quantities[id] = parsed;
           input.value = parsed;
           updateSummaryUI(true);
@@ -1639,10 +1884,65 @@
           updateSummaryUI(true);
         });
       });
+
+      // Wire up multi-company SGX portfolio selectors, lots & Add/Remove buttons
+      grid.querySelectorAll('[data-sgx-stock]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const rowId = Number(sel.dataset.sgxStock);
+          const row = state.sgxHoldings.find(h => h.id === rowId);
+          if (row) row.stockId = sel.value;
+          renderItemsGrid();
+          updateSummaryUI(true);
+        });
+      });
+
+      grid.querySelectorAll('[data-sgx-lots]').forEach(inp => {
+        const applyLots = () => {
+          const rowId = Number(inp.dataset.sgxLots);
+          const row = state.sgxHoldings.find(h => h.id === rowId);
+          const basketQty = state.quantities['sgx-shares'] || 1;
+          const entered = Math.max(1, Math.floor(Number(inp.value) || 1));
+          const baseLots = Math.max(1, Math.round(entered / basketQty));
+          if (row) row.lots = baseLots;
+          inp.value = baseLots * basketQty;
+          if (!state.quantities['sgx-shares']) state.quantities['sgx-shares'] = 1;
+          renderItemsGrid();
+          updateSummaryUI(true);
+        };
+        inp.addEventListener('change', applyLots);
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            applyLots();
+            inp.blur();
+          }
+        });
+      });
+
+      const addSgxBtn = grid.querySelector('#addSgxBtn');
+      if (addSgxBtn) {
+        addSgxBtn.addEventListener('click', () => {
+          const usedIds = new Set(state.sgxHoldings.map(x => x.stockId));
+          const nextStock = SGX_STOCKS.find(s => !usedIds.has(s.id));
+          if (!nextStock) return;
+          state.sgxHoldings.push({ id: state.nextSgxId++, stockId: nextStock.id, lots: 1 });
+          if (!state.quantities['sgx-shares']) state.quantities['sgx-shares'] = 1;
+          renderItemsGrid();
+          updateSummaryUI(true);
+        });
+      }
+
+      grid.querySelectorAll('.remove-sgx-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rowId = Number(btn.dataset.removeSgx);
+          state.sgxHoldings = state.sgxHoldings.filter(h => h.id !== rowId);
+          renderItemsGrid();
+          updateSummaryUI(true);
+        });
+      });
     }
 
     function updateSummaryUI(animateBalance) {
-      const { takeHome, spent, remaining, monthlyDividends } = getTotals();
+      const { takeHome, spent, remaining, monthlyDividends, absd } = getTotals();
       const { mathText, group } = getPrizeInfo();
 
       const balEl = document.getElementById('balanceDisplay');
@@ -1674,15 +1974,53 @@
       document.getElementById('breakdownMath').textContent = mathText;
       document.getElementById('groupCaption').textContent = group.desc;
 
-      // Update live subtotal lines on visible cards
+      const absdBadge = document.getElementById('absdBadge');
+      if (absdBadge) {
+        if (absd.totalAbsd > 0) {
+          absdBadge.textContent = absd.breakdownText;
+          absdBadge.classList.remove('hidden');
+        } else {
+          absdBadge.classList.add('hidden');
+        }
+      }
+
+      // Live-update every card's price & subtotal (including ABSD surcharges)
       ITEMS.forEach(item => {
         const subEl = document.querySelector(`[data-subtotal-for="${item.id}"]`);
         if (subEl) {
           const qty = state.quantities[item.id] || 0;
-          subEl.textContent = getSubtotalLineText(item, takeHome);
-          subEl.className = `mt-1 text-[10px] font-medium tabular-nums ${qty > 0 ? 'text-stone-600' : 'text-stone-400'}`;
+          const itemAbsd = absd.perItem && absd.perItem[item.id];
+          subEl.textContent = getSubtotalLineText(item, takeHome, absd);
+          subEl.className = `mt-1 text-[10px] font-medium tabular-nums ${
+            itemAbsd && itemAbsd.amount > 0
+              ? 'text-crimson font-semibold'
+              : qty > 0
+                ? 'text-stone-600'
+                : 'text-stone-400'
+          }`;
+        }
+        const priceEl = document.querySelector(`[data-price-for="${item.id}"]`);
+        if (priceEl) {
+          priceEl.textContent = formatSGD(getItemPrice(item));
         }
       });
+
+      // Keep SGX per-stock lot boxes & dividend summary in sync with the basket +/- multiplier
+      const sgxBasketQty = state.quantities['sgx-shares'] || 0;
+      const sgxDisplayMult = sgxBasketQty > 0 ? sgxBasketQty : 1;
+      state.sgxHoldings.forEach(h => {
+        const lotInput = document.querySelector(`[data-sgx-lots="${h.id}"]`);
+        if (lotInput && document.activeElement !== lotInput) {
+          lotInput.value = h.lots * sgxDisplayMult;
+        }
+      });
+      const sgxDivEl = document.querySelector('[data-sgx-div-summary]');
+      if (sgxDivEl) {
+        const sgxItem = ITEMS.find(i => i.id === 'sgx-shares');
+        if (sgxItem) {
+          sgxDivEl.textContent = `+${formatSGD(getItemMonthlyDividend(sgxItem) * sgxDisplayMult, 2)}/mo est. dividend`;
+        }
+      }
 
       const subnote = document.getElementById('groupSubnote');
       if (group.cheek) {
@@ -1722,7 +2060,7 @@
     }
 
     function openReceipt() {
-      const { takeHome, spent, remaining, monthlyDividends } = getTotals();
+      const { takeHome, spent, remaining, monthlyDividends, absd } = getTotals();
       const { preset, group } = getPrizeInfo();
 
       document.getElementById('receiptDrawLine').textContent = preset.label;
@@ -1752,6 +2090,14 @@
       }
 
       document.getElementById('receiptPrize').textContent = formatSGD(takeHome);
+      const rAbsdRow = document.getElementById('receiptAbsdRow');
+      if (absd.totalAbsd > 0) {
+        document.getElementById('receiptAbsdLabel').textContent = absd.breakdownText.split(':')[0].toUpperCase();
+        document.getElementById('receiptAbsd').textContent = `+${formatSGD(absd.totalAbsd)}`;
+        rAbsdRow.classList.remove('hidden');
+      } else {
+        rAbsdRow.classList.add('hidden');
+      }
       document.getElementById('receiptSpent').textContent = formatSGD(spent);
       document.getElementById('receiptBalanceLabel').textContent = remaining < 0 ? 'OVER BUDGET' : 'REMAINING';
       const rBal = document.getElementById('receiptBalance');
@@ -1780,7 +2126,7 @@
     }
 
     function copyReceiptText() {
-      const { takeHome, spent, remaining, monthlyDividends } = getTotals();
+      const { takeHome, spent, remaining, monthlyDividends, absd } = getTotals();
       const { preset, group } = getPrizeInfo();
       const lines = [
         'HUAT-IF.APP · TOTO RECEIPT',
@@ -1794,6 +2140,9 @@
           lines.push(`${qty}x ${getItemDisplayName(item)} — ${formatSGD(getItemPrice(item) * qty)}`);
         }
       });
+      if (absd.totalAbsd > 0) {
+        lines.push(absd.breakdownText);
+      }
       lines.push('----------------------');
       lines.push(`Take-Home: ${formatSGD(takeHome)}`);
       lines.push(`Spent: ${formatSGD(spent)}`);
@@ -1849,6 +2198,8 @@
       state.quantities = {};
       state.cars = [{ id: 1, modelId: 'atto3' }];
       state.nextCarId = 2;
+      state.sgxHoldings = [{ id: 1, stockId: 'dbs', lots: 1 }];
+      state.nextSgxId = 2;
       renderItemsGrid();
       updateSummaryUI();
     });
