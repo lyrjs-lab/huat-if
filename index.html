@@ -382,48 +382,241 @@
     ];
 
     const CAR_MODELS = [
-      { id: 'altis', name: 'Toyota Corolla Altis', price: 178000 },
+      { id: 'mazda3', name: 'Mazda 3 Sedan', price: 162888 },
+      { id: 'hrv', name: 'Honda HR-V', price: 169999 },
       { id: 'atto3', name: 'BYD Atto 3', price: 175000 },
+      { id: 'altis', name: 'Toyota Corolla Altis', price: 178000 },
+      { id: 'seal', name: 'BYD Seal', price: 198000 },
       { id: 'civic', name: 'Honda Civic e:HEV', price: 215000 },
-      { id: 'bmw318', name: 'BMW 318i', price: 278000 },
       { id: 'modely', name: 'Tesla Model Y', price: 218000 },
+      { id: 'audi-a3', name: 'Audi A3 Sedan', price: 229000 },
+      { id: 'bmw318', name: 'BMW 318i', price: 278000 },
+      { id: 'glc300', name: 'Mercedes-Benz GLC 300', price: 365000 },
       { id: 'e200', name: 'Mercedes-Benz E200', price: 375000 },
+      { id: 'macan', name: 'Porsche Macan', price: 425000 },
       { id: '911', name: 'Porsche 911 Carrera', price: 690000 },
+      { id: 'db12', name: 'Aston Martin DB12', price: 1050000 },
       { id: 'roma', name: 'Ferrari Roma', price: 1180000 },
-      { id: 'revuelto', name: 'Lamborghini Revuelto', price: 2750000 }
+      { id: 'revuelto', name: 'Lamborghini Revuelto', price: 2750000 },
+      { id: 'cullinan', name: 'Rolls-Royce Cullinan', price: 3100000 }
+    ];
+
+    const LANDED_TYPES = [
+      { id: 'inter-terrace', name: 'Inter-Terrace', basePrice: 3800000 },
+      { id: 'corner-terrace', name: 'Corner Terrace', basePrice: 4900000 },
+      { id: 'semi-d', name: 'Semi-Detached', basePrice: 6800000 },
+      { id: 'bungalow', name: 'Detached Bungalow', basePrice: 12500000 },
+      { id: 'gcb', name: 'Good Class Bungalow (GCB)', basePrice: 32000000 }
+    ];
+
+    const LANDED_AREAS = [
+      { id: 'ocr-north', name: 'North (Sembawang / Seletar)', mult: 0.85 },
+      { id: 'ocr-west', name: 'West (Clementi / Bukit Batok)', mult: 0.90 },
+      { id: 'ocr-east', name: 'East (Bedok / Tanah Merah / Loyang)', mult: 0.95 },
+      { id: 'rcr-ne', name: 'Serangoon Gardens / Kovan (D19)', mult: 1.00 },
+      { id: 'rcr-central', name: 'Bishan / Braddell Heights (D13/D20)', mult: 1.08 },
+      { id: 'rcr-east', name: 'East Coast / Katong / Siglap (D15)', mult: 1.15 },
+      { id: 'ccr-bt', name: 'Bukit Timah / Holland (D10/D11)', mult: 1.28 },
+      { id: 'ccr-sentosa', name: 'Sentosa Cove (D04)', mult: 1.35 },
+      { id: 'nassim', name: 'Prime GCB (Nassim / Cluny / Bishopsgate)', mult: 1.50 }
+    ];
+
+    const SGX_STOCKS = [
+      { id: 'dbs', name: 'DBS Group (D05)', yieldPct: 5.2 },
+      { id: 'ocbc', name: 'OCBC Bank (O39)', yieldPct: 5.4 },
+      { id: 'uob', name: 'UOB (U11)', yieldPct: 5.1 },
+      { id: 'singtel', name: 'Singtel (Z74)', yieldPct: 5.0 },
+      { id: 'cict', name: 'CICT REIT (C38U)', yieldPct: 5.5 },
+      { id: 'clar', name: 'CapLand Ascendas (A17U)', yieldPct: 5.6 },
+      { id: 'mlt', name: 'Mapletree Log (M44U)', yieldPct: 6.2 },
+      { id: 'keppel', name: 'Keppel (BN4)', yieldPct: 5.1 },
+      { id: 'ste', name: 'ST Engineering (S63)', yieldPct: 3.6 },
+      { id: 'sia', name: 'Singapore Airlines (C6L)', yieldPct: 5.8 },
+      { id: 'sci', name: 'Sembcorp Ind (U96)', yieldPct: 3.2 },
+      { id: 'wilmar', name: 'Wilmar Intl (F34)', yieldPct: 5.3 },
+      { id: 'genting', name: 'Genting SG (G13)', yieldPct: 4.8 },
+      { id: 'venture', name: 'Venture Corp (V03)', yieldPct: 5.7 }
+    ];
+
+    const TBILL_TENORS = [
+      { id: '6m', label: '6-Month (BS26125F)', yieldPct: 2.18, monthly: 90.83, note: '17 Dec 2026 auction · Bi-weekly' },
+      { id: '1y', label: '1-Year (BY26103X)', yieldPct: 1.92, monthly: 80.00, note: '15 Oct 2026 auction · Quarterly' }
+    ];
+
+    const SQ_DESTINATIONS = [
+      { id: 'kul', name: 'Kuala Lumpur (KUL)', econBase: 160, dailyHotel: 140 },
+      { id: 'pen', name: 'Penang (PEN)', econBase: 190, dailyHotel: 150 },
+      { id: 'hkt', name: 'Phuket (HKT)', econBase: 240, dailyHotel: 200 },
+      { id: 'dps', name: 'Bali (DPS)', econBase: 280, dailyHotel: 210 },
+      { id: 'sgn', name: 'Ho Chi Minh City (SGN)', econBase: 260, dailyHotel: 160 },
+      { id: 'bkk', name: 'Bangkok (BKK)', econBase: 320, dailyHotel: 180 },
+      { id: 'mnl', name: 'Manila (MNL)', econBase: 340, dailyHotel: 190 },
+      { id: 'hkg', name: 'Hong Kong (HKG)', econBase: 480, dailyHotel: 290 },
+      { id: 'tpe', name: 'Taipei (TPE)', econBase: 550, dailyHotel: 220 },
+      { id: 'pvg', name: 'Shanghai (PVG)', econBase: 590, dailyHotel: 260 },
+      { id: 'pek', name: 'Beijing (PEK)', econBase: 640, dailyHotel: 270 },
+      { id: 'bom', name: 'Mumbai (BOM)', econBase: 580, dailyHotel: 230 },
+      { id: 'mle', name: 'Maldives (MLE)', econBase: 720, dailyHotel: 680 },
+      { id: 'per', name: 'Perth (PER)', econBase: 760, dailyHotel: 240 },
+      { id: 'icn', name: 'Seoul (ICN)', econBase: 850, dailyHotel: 260 },
+      { id: 'kix', name: 'Osaka (KIX)', econBase: 920, dailyHotel: 290 },
+      { id: 'nrt', name: 'Tokyo (NRT/HND)', econBase: 950, dailyHotel: 320 },
+      { id: 'bne', name: 'Brisbane (BNE)', econBase: 980, dailyHotel: 260 },
+      { id: 'mel', name: 'Melbourne (MEL)', econBase: 1050, dailyHotel: 280 },
+      { id: 'syd', name: 'Sydney (SYD)', econBase: 1120, dailyHotel: 310 },
+      { id: 'akl', name: 'Auckland (AKL)', econBase: 1280, dailyHotel: 290 },
+      { id: 'chc', name: 'Christchurch (CHC)', econBase: 1320, dailyHotel: 270 },
+      { id: 'dxb', name: 'Dubai (DXB)', econBase: 1180, dailyHotel: 380 },
+      { id: 'ist', name: 'Istanbul (IST)', econBase: 1290, dailyHotel: 260 },
+      { id: 'mxp', name: 'Milan (MXP)', econBase: 1480, dailyHotel: 370 },
+      { id: 'fco', name: 'Rome (FCO)', econBase: 1520, dailyHotel: 360 },
+      { id: 'ams', name: 'Amsterdam (AMS)', econBase: 1540, dailyHotel: 390 },
+      { id: 'fra', name: 'Frankfurt (FRA)', econBase: 1500, dailyHotel: 320 },
+      { id: 'cph', name: 'Copenhagen (CPH)', econBase: 1590, dailyHotel: 380 },
+      { id: 'cdg', name: 'Paris (CDG)', econBase: 1580, dailyHotel: 430 },
+      { id: 'zrh', name: 'Zurich (ZRH)', econBase: 1620, dailyHotel: 490 },
+      { id: 'lhr', name: 'London (LHR)', econBase: 1650, dailyHotel: 420 },
+      { id: 'sea', name: 'Seattle (SEA)', econBase: 1850, dailyHotel: 360 },
+      { id: 'lax', name: 'Los Angeles (LAX)', econBase: 1920, dailyHotel: 410 },
+      { id: 'sfo', name: 'San Francisco (SFO)', econBase: 1950, dailyHotel: 450 },
+      { id: 'jfk', name: 'New York (JFK/EWR)', econBase: 2100, dailyHotel: 480 }
+    ];
+
+    const SQ_CLASSES = [
+      { id: 'econ', name: 'Economy', mult: 1.0 },
+      { id: 'pe', name: 'Premium Economy', mult: 1.9 },
+      { id: 'biz', name: 'Business Class', mult: 4.8 },
+      { id: 'first', name: 'First / Suites', mult: 9.5 }
+    ];
+
+    const WATCH_MODELS = [
+      { id: 'bb58', name: 'Tudor Black Bay 58', price: 5900 },
+      { id: 'snowflake', name: 'Grand Seiko Snowflake (SBGA211)', price: 8900 },
+      { id: 'explorer', name: 'Rolex Explorer 36 (124270)', price: 10350 },
+      { id: 'speedmaster', name: 'Omega Speedmaster Moonwatch', price: 11200 },
+      { id: 'santos', name: 'Cartier Santos Medium', price: 11400 },
+      { id: 'reverso', name: 'JLC Reverso Classic Monoface', price: 13200 },
+      { id: 'sub-nodate', name: 'Rolex Submariner No Date (124060)', price: 14150 },
+      { id: 'datejust', name: 'Rolex Datejust 41 (Fluted)', price: 14900 },
+      { id: 'sub-date', name: 'Rolex Submariner Date (126610LN)', price: 16750 },
+      { id: 'gmt-pepsi', name: 'Rolex GMT-Master II (Pepsi)', price: 17350 },
+      { id: 'ym40', name: 'Rolex Yacht-Master 40 (Rolesium)', price: 18400 },
+      { id: 'daytona', name: 'Rolex Cosmograph Daytona', price: 23200 },
+      { id: 'overseas', name: 'Vacheron Constantin Overseas', price: 37500 },
+      { id: 'royaloak', name: 'AP Royal Oak Selfwinding', price: 41500 },
+      { id: 'nautilus', name: 'Patek Philippe Nautilus (5811/1G)', price: 53000 },
+      { id: 'daydate', name: 'Rolex Day-Date 40 (Gold)', price: 62500 }
+    ];
+
+    const CONCERT_OPTIONS = [
+      { id: 'bts-cat1', name: 'BTS — Cat 1 Standing/Seated', price: 348 },
+      { id: 'bts-vip', name: 'BTS — VIP Soundcheck Package', price: 698 },
+      { id: 'ts-cat1', name: 'Taylor Swift — Cat 1', price: 348 },
+      { id: 'ts-vip', name: 'Taylor Swift — VIP1 Package', price: 1228 },
+      { id: 'bm-cat1', name: 'Bruno Mars — Cat 1', price: 328 },
+      { id: 'bm-vip', name: 'Bruno Mars — VIP Gold Package', price: 598 },
+      { id: 'bp-cat1', name: 'BLACKPINK — Cat 1', price: 328 },
+      { id: 'bp-vip', name: 'BLACKPINK — VIP Soundcheck', price: 428 },
+      { id: 'cp-cat1', name: 'Coldplay — Cat 1', price: 298 },
+      { id: 'cp-vip', name: 'Coldplay — Ultimate Spheres VIP', price: 1098 },
+      { id: 'jj-cat1', name: 'JJ Lin — Cat 1', price: 358 },
+      { id: 'jc-cat1', name: 'Jay Chou — Cat 1', price: 388 }
+    ];
+
+    const CLUB_TABLES = [
+      { id: 'drip', name: 'Drip — Main Room Table', price: 1200 },
+      { id: 'zouk-std', name: 'Zouk — Main Room Sofa', price: 1500 },
+      { id: 'yang', name: 'Yang Club — Dancefloor Table', price: 1600 },
+      { id: 'capital', name: 'Capital Lounge — Table', price: 1800 },
+      { id: 'celavi', name: 'CÉ LA VI — SkyBar Table', price: 2500 },
+      { id: 'avenue', name: 'Avenue — Booth Min. Spend', price: 3000 },
+      { id: 'marquee-std', name: 'Marquee — Dancefloor Table', price: 3500 },
+      { id: 'zouk-vip', name: 'Zouk — Stage / VIP Table', price: 4000 },
+      { id: 'marquee-vip', name: 'Marquee — DJ Booth / Owner', price: 10000 }
+    ];
+
+    const TOTO_BET_TYPES = [
+      { id: 'ord', name: 'Ordinary (6 nums)', price: 1 },
+      { id: 'sys7', name: 'System 7', price: 7 },
+      { id: 'sys8', name: 'System 8', price: 28 },
+      { id: 'itoto', name: 'iTOTO (1/28 share)', price: 33 },
+      { id: 'sysroll', name: 'System Roll', price: 44 },
+      { id: 'sys9', name: 'System 9', price: 84 },
+      { id: 'sys10', name: 'System 10', price: 210 },
+      { id: 'sys11', name: 'System 11', price: 462 },
+      { id: 'sys12', name: 'System 12', price: 924 }
+    ];
+
+    const TOTO_DRAWS = [
+      { id: '1', label: '1 Draw', count: 1 },
+      { id: '2', label: '2 Draws (1 wk)', count: 2 },
+      { id: '4', label: '4 Draws (2 wks)', count: 4 },
+      { id: '8', label: '8 Draws (1 mo)', count: 8 },
+      { id: '26', label: '26 Draws (3 mos)', count: 26 },
+      { id: '52', label: '52 Draws (6 mos)', count: 52 },
+      { id: '104', label: '104 Draws (1 yr)', count: 104 }
     ];
 
     const HDB_TOWNS = [
       { id: 'woodlands', name: 'Woodlands', base4Room: 540000 },
+      { id: 'yishun', name: 'Yishun', base4Room: 550000 },
+      { id: 'choa-chu-kang', name: 'Choa Chu Kang', base4Room: 555000 },
       { id: 'jurong-west', name: 'Jurong West', base4Room: 560000 },
+      { id: 'bukit-panjang', name: 'Bukit Panjang', base4Room: 585000 },
+      { id: 'bukit-batok', name: 'Bukit Batok', base4Room: 605000 },
+      { id: 'sengkang', name: 'Sengkang', base4Room: 610000 },
       { id: 'punggol', name: 'Punggol', base4Room: 620000 },
+      { id: 'hougang', name: 'Hougang', base4Room: 630000 },
+      { id: 'jurong-east', name: 'Jurong East', base4Room: 635000 },
       { id: 'tampines', name: 'Tampines', base4Room: 650000 },
-      { id: 'toa-payoh', name: 'Toa Payoh', base4Room: 780000 },
-      { id: 'bishan', name: 'Bishan', base4Room: 810000 },
+      { id: 'pasir-ris', name: 'Pasir Ris', base4Room: 660000 },
+      { id: 'bedok', name: 'Bedok', base4Room: 675000 },
+      { id: 'ang-mo-kio', name: 'Ang Mo Kio', base4Room: 690000 },
+      { id: 'serangoon', name: 'Serangoon', base4Room: 710000 },
+      { id: 'clementi', name: 'Clementi', base4Room: 745000 },
       { id: 'marine-parade', name: 'Marine Parade', base4Room: 770000 },
-      { id: 'queenstown', name: 'Queenstown', base4Room: 860000 },
-      { id: 'bukit-merah', name: 'Bukit Merah', base4Room: 840000 }
+      { id: 'toa-payoh', name: 'Toa Payoh', base4Room: 780000 },
+      { id: 'kallang', name: 'Kallang / Whampoa', base4Room: 795000 },
+      { id: 'bishan', name: 'Bishan', base4Room: 810000 },
+      { id: 'bukit-merah', name: 'Bukit Merah', base4Room: 840000 },
+      { id: 'queenstown', name: 'Queenstown', base4Room: 860000 }
     ];
 
     const HDB_TYPES = [
+      { id: '2rm', name: '2-Room Flexi', mult: 0.58 },
       { id: '3rm', name: '3-Room', mult: 0.78 },
       { id: '4rm', name: '4-Room', mult: 1.00 },
       { id: '5rm', name: '5-Room', mult: 1.24 },
-      { id: 'exec', name: 'Executive / Maisonette', mult: 1.48 }
+      { id: 'dbss', name: 'DBSS 5-Room', mult: 1.42 },
+      { id: 'exec', name: 'Executive / Maisonette', mult: 1.48 },
+      { id: '3gen', name: '3Gen Flat', mult: 1.52 },
+      { id: 'jumbo', name: 'Jumbo Flat', mult: 1.65 }
     ];
 
     const CONDO_DISTRICTS = [
+      { id: 'd25', name: 'D25/D27 OCR — Woodlands/Yishun', psf: 1580 },
+      { id: 'd22', name: 'D22 OCR — Jurong Lake District', psf: 1780 },
+      { id: 'd16', name: 'D16 OCR — Bedok/Upper East Coast', psf: 1820 },
       { id: 'd19', name: 'D19/D18 OCR — Tampines/Hougang', psf: 1850 },
+      { id: 'd14', name: 'D14 RCR — Paya Lebar/Geylang', psf: 2150 },
+      { id: 'd20', name: 'D20 RCR — Bishan/Ang Mo Kio', psf: 2250 },
+      { id: 'd04', name: 'D04 — Sentosa Cove', psf: 2250 },
       { id: 'd15', name: 'D15 RCR — East Coast/Marine Parade', psf: 2350 },
       { id: 'd03', name: 'D03/D12 RCR — Queenstown/Bishan', psf: 2450 },
-      { id: 'd09', name: 'D09/D10 CCR — Orchard/Bukit Timah', psf: 3150 },
-      { id: 'd04', name: 'D04 — Sentosa Cove', psf: 2250 }
+      { id: 'd11', name: 'D11 CCR — Novena/Newton', psf: 2850 },
+      { id: 'd01', name: 'D01/D02 CCR — CBD/Marina Bay', psf: 2980 },
+      { id: 'd09', name: 'D09/D10 CCR — Orchard/Bukit Timah', psf: 3150 }
     ];
 
     const CONDO_SIZES = [
+      { id: '1br', name: '1-Bedroom (~450 sqft)', sqft: 450 },
+      { id: '1brs', name: '1BR + Study (~550 sqft)', sqft: 550 },
       { id: '2br', name: '2-Bedroom (~700 sqft)', sqft: 700 },
+      { id: '2brp', name: '2BR Premium (~850 sqft)', sqft: 850 },
       { id: '3br', name: '3-Bedroom (~1,100 sqft)', sqft: 1100 },
+      { id: '3brp', name: '3BR + Utility (~1,250 sqft)', sqft: 1250 },
       { id: '4br', name: '4-Bedroom (~1,500 sqft)', sqft: 1500 },
+      { id: '5br', name: '5-Bedroom (~2,000 sqft)', sqft: 2000 },
       { id: 'ph', name: 'Penthouse (~3,000 sqft)', sqft: 3000 }
     ];
 
@@ -445,7 +638,7 @@
     };
 
     const ITEMS = [
-      // Property & Cars
+      // Row 1: Properties
       {
         id: 'hdb-resale',
         type: 'hdb',
@@ -467,62 +660,59 @@
         refUrl: 'https://www.ura.gov.sg/'
       },
       {
-        id: 'gcb',
-        type: 'standard',
+        id: 'landed-sg',
+        type: 'landed',
         category: 'Property & Cars',
         emoji: '🏰',
-        name: 'Good Class Bungalow (GCB)',
-        subtext: 'Core Nassim / Cluny benchmark. Good luck.',
-        price: 38000000,
-        statChip: '≈ 58 Resale 4-Room HDBs in Tampines',
-        quickBuys: [1, 'MAX'],
-        refLabel: 'GCB Ref ↗',
+        name: 'Landed Property',
+        subtext: 'From Inter-Terrace up to Good Class Bungalow (GCB).',
+        refLabel: 'URA Ref ↗',
         refUrl: 'https://www.ura.gov.sg/'
       },
+
+      // Row 2: Garage, Blue-Chip Shares & SQ Holiday (balanced card heights)
       {
-        id: 'car-1',
-        type: 'car',
+        id: 'cars-garage',
+        type: 'cars',
         category: 'Property & Cars',
         emoji: '🚗',
-        name: 'Car Slot #1',
-        subtext: 'On-the-road price incl. COE (Dec 2026 est.).',
+        name: 'Your Garage (Incl. COE)',
+        subtext: 'Sorted lowest to highest. Add as many cars as you want (no ABSD on cars).',
         refLabel: 'COE Ref ↗',
         refUrl: 'https://onemotoring.lta.gov.sg/'
       },
       {
-        id: 'car-2',
-        type: 'car',
-        category: 'Property & Cars',
-        emoji: '🏎️',
-        name: 'Car Slot #2',
-        subtext: 'Weekend toy / second car incl. COE.',
-        refLabel: 'COE Ref ↗',
-        refUrl: 'https://onemotoring.lta.gov.sg/'
-      },
-
-      // Investments & Income
-      {
-        id: 'dbs-shares',
-        type: 'standard',
+        id: 'sgx-shares',
+        type: 'sgx',
         category: 'Investments & Income',
         emoji: '🏦',
-        name: 'DBS Bank Shares ($100k lot)',
-        subtext: 'Est. ~5.2% p.a. dividend yield.',
+        name: 'SGX Blue-Chip Shares ($100k lot)',
+        subtext: 'Toggle stock to see live estimated yield.',
         price: 100000,
-        monthlyDividend: 433.33,
         quickBuys: [5, 10, 'MAX'],
         refLabel: 'SGX Ref ↗',
         refUrl: 'https://www.sgx.com/'
       },
       {
+        id: 'sq-flight',
+        type: 'flight',
+        category: 'Flexes & Travel',
+        emoji: '✈️',
+        name: 'Singapore Airlines (SQ) Trip',
+        subtext: 'Pick dates for return airfare + hotel estimate.',
+        refLabel: 'SQ Ref ↗',
+        refUrl: 'https://www.singaporeair.com/'
+      },
+
+      // Investments & Income
+      {
         id: 'tbill',
-        type: 'standard',
+        type: 'tbill',
         category: 'Investments & Income',
         emoji: '📜',
-        name: '6-Month SG T-Bills ($50k)',
-        subtext: 'Est. ~3.0% p.a. yield (MAS benchmark).',
+        name: 'SG T-Bills ($50k lot)',
+        subtext: 'Toggle 6-Month (bi-weekly) or 1-Year (quarterly) MAS auction tenor.',
         price: 50000,
-        monthlyDividend: 125.00,
         quickBuys: [5, 10, 'MAX'],
         refLabel: 'MAS Ref ↗',
         refUrl: 'https://www.mas.gov.sg/bonds-and-bills/singapore-government-t-bills'
@@ -533,10 +723,10 @@
         category: 'Investments & Income',
         emoji: '🇸🇬',
         name: 'Singapore Savings Bonds ($50k)',
-        subtext: 'Est. ~2.8% p.a. 10-year avg return.',
+        subtext: 'SBJAN27 (GX27010V): 2.22% p.a. 10-yr avg (Yr 1: 1.87% → Yr 10: 2.64%). Renewed monthly · $200k cap.',
         price: 50000,
-        monthlyDividend: 116.67,
-        quickBuys: [5, 10, 'MAX'],
+        monthlyDividend: 92.50,
+        quickBuys: [1, 4, 'MAX'],
         refLabel: 'MAS Ref ↗',
         refUrl: 'https://www.mas.gov.sg/bonds-and-bills/singapore-savings-bonds'
       },
@@ -556,30 +746,47 @@
 
       // Flexes & Travel
       {
-        id: 'tokyo-biz',
-        type: 'standard',
-        category: 'Flexes & Travel',
-        emoji: '✈️',
-        name: 'SQ Business Class to Tokyo',
-        subtext: 'Round-trip return ticket per person.',
-        price: 4800,
-        statChip: '≈ 16 economy trips to Bangkok',
-        quickBuys: [2, 5, 10],
-        refLabel: 'SQ Ref ↗',
-        refUrl: 'https://www.singaporeair.com/'
-      },
-      {
-        id: 'rolex',
-        type: 'standard',
+        id: 'watches',
+        type: 'watch',
         category: 'Flexes & Travel',
         emoji: '⌚',
-        name: 'Rolex Submariner Date',
-        subtext: 'AD retail benchmark in Singapore.',
-        price: 15250,
-        statChip: '≈ 2,346 plates of cai png (w/ fish)',
-        quickBuys: [1, 5, 'MAX'],
+        name: 'Luxury Watches',
+        subtext: '2026 SG AD retail price benchmarks.',
         refLabel: 'Ref ↗',
         refUrl: 'https://www.rolex.com/'
+      },
+      {
+        id: 'concerts',
+        type: 'concert',
+        category: 'Flexes & Travel',
+        emoji: '🎤',
+        name: 'Concert Tickets',
+        subtext: 'BTS, Taylor Swift, Bruno Mars & more (National Stadium).',
+        refLabel: 'Ref ↗',
+        refUrl: 'https://ticketmaster.sg/'
+      },
+      {
+        id: 'clubs',
+        type: 'club',
+        category: 'Flexes & Travel',
+        emoji: '🥂',
+        name: 'VIP Table',
+        subtext: 'Typical weekend min. spend incl. bottles.',
+        refLabel: 'Ref ↗',
+        refUrl: 'https://www.marqueesingapore.com/'
+      },
+      {
+        id: 'wedding',
+        type: 'standard',
+        category: 'Flexes & Travel',
+        emoji: '💒',
+        name: '5-Star Hotel Wedding (30 Tables)',
+        subtext: 'Weekend dinner banquet incl. service & GST.',
+        price: 68000,
+        statChip: '≈ $2,267 per table before ang baos',
+        quickBuys: [1, 'MAX'],
+        refLabel: 'Ref ↗',
+        refUrl: 'https://www.singaporebrides.com/'
       },
       {
         id: 'jumbo',
@@ -594,15 +801,31 @@
         refLabel: 'Ref ↗',
         refUrl: 'https://www.jumboseafood.com.sg/'
       },
+      {
+        id: 'charity',
+        type: 'standard',
+        category: 'Flexes & Travel',
+        emoji: '💛',
+        name: 'Charity Donation ($10k)',
+        subtext: 'IPC-registered — 250% tax deduction in SG.',
+        price: 10000,
+        statChip: 'Good karma + tax relief',
+        quickBuys: [1, 5, 10],
+        refLabel: 'Giving.sg ↗',
+        refUrl: 'https://www.giving.sg/'
+      },
 
       // Everyday SG
       {
         id: 'lifetime-caipng',
-        type: 'caipng',
+        type: 'standard',
         category: 'Everyday SG',
         emoji: '🍛',
-        name: 'Cai Png (with fish!)',
+        name: '1 Year of Cai Png (w/ fish!)',
         subtext: '1 meal/day at $6.50 × 365 days.',
+        price: 2372.50,
+        statChip: '+1 / −1 for number of years',
+        quickBuys: [5, 10, 30],
         refLabel: 'Ref ↗',
         refUrl: 'https://www.singstat.gov.sg/'
       },
@@ -611,24 +834,60 @@
         type: 'standard',
         category: 'Everyday SG',
         emoji: '🍞',
-        name: 'Ya Kun Kaya Toast Set A',
-        subtext: 'Toast, 2 soft-boiled eggs & kopi.',
-        price: 6.30,
-        statChip: '1 full year daily ≈ $2,300',
-        quickBuys: [10, 100, 'MAX'],
+        name: '1 Year of Ya Kun Set A',
+        subtext: 'Daily toast, eggs & kopi at $6.30 × 365.',
+        price: 2299.50,
+        statChip: '+1 / −1 for number of years',
+        quickBuys: [5, 10, 30],
         refLabel: 'Ref ↗',
         refUrl: 'https://www.yakun.com/'
       },
       {
-        id: 'quickpick',
+        id: 'bbt',
         type: 'standard',
         category: 'Everyday SG',
+        emoji: '🧋',
+        name: '1 Year of Bubble Tea',
+        subtext: 'Daily large pearls at $5.50 × 365.',
+        price: 2007.50,
+        statChip: '+1 / −1 for number of years',
+        quickBuys: [5, 10, 30],
+        refLabel: 'Ref ↗',
+        refUrl: 'https://www.singstat.gov.sg/'
+      },
+      {
+        id: 'yochi',
+        type: 'standard',
+        category: 'Everyday SG',
+        emoji: '🍦',
+        name: '1 Year of Yo-Chi Froyo',
+        subtext: 'Daily loaded ~340g bowl at $12.00 × 365 days.',
+        price: 4380.00,
+        statChip: '+1 / −1 for number of years',
+        quickBuys: [5, 10, 30],
+        refLabel: 'Ref ↗',
+        refUrl: 'https://yochi.com.sg/'
+      },
+      {
+        id: 'angbao',
+        type: 'standard',
+        category: 'Everyday SG',
+        emoji: '🧧',
+        name: 'Generous CNY Ang Bao',
+        subtext: '$288 auspicious huat packet for family.',
+        price: 288,
+        statChip: 'Instant favourite uncle/auntie',
+        quickBuys: [5, 10, 'MAX'],
+        refLabel: 'Ref ↗',
+        refUrl: 'https://www.mas.gov.sg/'
+      },
+      {
+        id: 'quickpick',
+        type: 'toto',
+        category: 'Everyday SG',
         emoji: '🎫',
-        name: 'TOTO Ordinary QuickPick',
-        subtext: 'Roll it right back into the dream.',
-        price: 1,
-        statChip: 'Grp 1 odds: 1 in 13,983,816',
-        quickBuys: [10, 100, 'MAX'],
+        name: 'TOTO Ticket',
+        subtext: 'Roll it right back into the dream (Ordinary to System 12).',
         refLabel: 'Ref ↗',
         refUrl: 'https://www.singaporepools.com.sg/'
       }
@@ -642,14 +901,26 @@
       isItoto: false,
       activeCategory: 'All',
       quantities: {},
+      cars: [{ id: 1, modelId: 'atto3' }],
+      nextCarId: 2,
       selections: {
-        'car-1': 'altis',
-        'car-2': '911',
         'hdb-town': 'tampines',
         'hdb-type': '4rm',
         'condo-dist': 'd15',
         'condo-size': '3br',
-        'caipng-years': '30'
+        'landed-type': 'inter-terrace',
+        'landed-area': 'rcr-east',
+        'sgx-stock': 'dbs',
+        'tbill-tenor': '6m',
+        'sq-dest': 'nrt',
+        'sq-class': 'biz',
+        'sq-start': '2027-03-12',
+        'sq-end': '2027-03-19',
+        'watch-model': 'sub-date',
+        'concert-opt': 'ts-vip',
+        'club-opt': 'marquee-vip',
+        'toto-type': 'ord',
+        'toto-draws': '1'
       }
     };
 
@@ -698,12 +969,14 @@
       return { takeHome, mathText: label, group, preset };
     }
 
+    function getFlightNights() {
+      const start = new Date(state.selections['sq-start'] + 'T00:00:00');
+      const end = new Date(state.selections['sq-end'] + 'T00:00:00');
+      if (isNaN(start.getTime()) || isNaN(end.getTime()) || end <= start) return 0;
+      return Math.round((end - start) / (1000 * 60 * 60 * 24));
+    }
+
     function getItemPrice(item) {
-      if (item.type === 'car') {
-        const modelId = state.selections[item.id];
-        const car = CAR_MODELS.find(c => c.id === modelId) || CAR_MODELS[0];
-        return car.price;
-      }
       if (item.type === 'hdb') {
         const town = HDB_TOWNS.find(t => t.id === state.selections['hdb-town']) || HDB_TOWNS[0];
         const flat = HDB_TYPES.find(f => f.id === state.selections['hdb-type']) || HDB_TYPES[1];
@@ -714,18 +987,64 @@
         const size = CONDO_SIZES.find(s => s.id === state.selections['condo-size']) || CONDO_SIZES[1];
         return Math.round((dist.psf * size.sqft) / 1000) * 1000;
       }
-      if (item.type === 'caipng') {
-        const dur = CAI_PNG_DURATIONS.find(d => d.id === state.selections['caipng-years']) || CAI_PNG_DURATIONS[4];
-        return Math.round(CAI_PNG_DAILY_PRICE * 365 * dur.years * 100) / 100;
+      if (item.type === 'landed') {
+        const lType = LANDED_TYPES.find(t => t.id === state.selections['landed-type']) || LANDED_TYPES[0];
+        const area = LANDED_AREAS.find(a => a.id === state.selections['landed-area']) || LANDED_AREAS[0];
+        return Math.round((lType.basePrice * area.mult) / 10000) * 10000;
+      }
+      if (item.type === 'cars') {
+        return state.cars.reduce((sum, slot) => {
+          const car = CAR_MODELS.find(c => c.id === slot.modelId) || CAR_MODELS[0];
+          return sum + car.price;
+        }, 0);
+      }
+      if (item.type === 'sgx') {
+        return 100000;
+      }
+      if (item.type === 'tbill') {
+        return 50000;
+      }
+      if (item.type === 'flight') {
+        const dest = SQ_DESTINATIONS.find(d => d.id === state.selections['sq-dest']) || SQ_DESTINATIONS[5];
+        const cls = SQ_CLASSES.find(c => c.id === state.selections['sq-class']) || SQ_CLASSES[2];
+        const nights = getFlightNights();
+        const airfare = Math.round((dest.econBase * cls.mult) / 10) * 10;
+        const hotel = dest.dailyHotel * nights;
+        return airfare + hotel;
+      }
+      if (item.type === 'watch') {
+        const w = WATCH_MODELS.find(x => x.id === state.selections['watch-model']) || WATCH_MODELS[4];
+        return w.price;
+      }
+      if (item.type === 'concert') {
+        const c = CONCERT_OPTIONS.find(x => x.id === state.selections['concert-opt']) || CONCERT_OPTIONS[0];
+        return c.price;
+      }
+      if (item.type === 'club') {
+        const cl = CLUB_TABLES.find(x => x.id === state.selections['club-opt']) || CLUB_TABLES[0];
+        return cl.price;
+      }
+      if (item.type === 'toto') {
+        const bet = TOTO_BET_TYPES.find(b => b.id === state.selections['toto-type']) || TOTO_BET_TYPES[0];
+        const draw = TOTO_DRAWS.find(d => d.id === state.selections['toto-draws']) || TOTO_DRAWS[0];
+        return bet.price * draw.count;
       }
       return item.price;
     }
 
-    function getItemDisplayName(item) {
-      if (item.type === 'car') {
-        const car = CAR_MODELS.find(c => c.id === state.selections[item.id]) || CAR_MODELS[0];
-        return `${car.name} (${item.id === 'car-1' ? 'Car #1' : 'Car #2'})`;
+    function getItemMonthlyDividend(item) {
+      if (item.type === 'sgx') {
+        const stock = SGX_STOCKS.find(s => s.id === state.selections['sgx-stock']) || SGX_STOCKS[0];
+        return (100000 * (stock.yieldPct / 100)) / 12;
       }
+      if (item.type === 'tbill') {
+        const tenor = TBILL_TENORS.find(t => t.id === state.selections['tbill-tenor']) || TBILL_TENORS[0];
+        return tenor.monthly;
+      }
+      return item.monthlyDividend || 0;
+    }
+
+    function getItemDisplayName(item) {
       if (item.type === 'hdb') {
         const town = HDB_TOWNS.find(t => t.id === state.selections['hdb-town']) || HDB_TOWNS[0];
         const flat = HDB_TYPES.find(f => f.id === state.selections['hdb-type']) || HDB_TYPES[1];
@@ -738,9 +1057,50 @@
         const shortSize = size.name.split('(')[0].trim();
         return `Condo: ${shortDist} · ${shortSize}`;
       }
-      if (item.type === 'caipng') {
-        const dur = CAI_PNG_DURATIONS.find(d => d.id === state.selections['caipng-years']) || CAI_PNG_DURATIONS[4];
-        return `Cai Png w/ Fish (${dur.label})`;
+      if (item.type === 'landed') {
+        const lType = LANDED_TYPES.find(t => t.id === state.selections['landed-type']) || LANDED_TYPES[0];
+        const area = LANDED_AREAS.find(a => a.id === state.selections['landed-area']) || LANDED_AREAS[0];
+        const shortArea = area.name.split('(')[0].trim();
+        return `${lType.name} (${shortArea})`;
+      }
+      if (item.type === 'cars') {
+        const names = state.cars.map(slot => {
+          const car = CAR_MODELS.find(c => c.id === slot.modelId) || CAR_MODELS[0];
+          return car.name;
+        });
+        return `Garage (${names.join(', ')})`;
+      }
+      if (item.type === 'sgx') {
+        const stock = SGX_STOCKS.find(s => s.id === state.selections['sgx-stock']) || SGX_STOCKS[0];
+        return `${stock.name} ($100k lot)`;
+      }
+      if (item.type === 'tbill') {
+        const tenor = TBILL_TENORS.find(t => t.id === state.selections['tbill-tenor']) || TBILL_TENORS[0];
+        return `SG T-Bill ${tenor.label} ($50k)`;
+      }
+      if (item.type === 'flight') {
+        const dest = SQ_DESTINATIONS.find(d => d.id === state.selections['sq-dest']) || SQ_DESTINATIONS[5];
+        const cls = SQ_CLASSES.find(c => c.id === state.selections['sq-class']) || SQ_CLASSES[2];
+        const nights = getFlightNights();
+        const durText = nights > 0 ? `${nights + 1}D${nights}N` : 'Flight only';
+        return `SQ ${cls.name} → ${dest.name} (${durText})`;
+      }
+      if (item.type === 'watch') {
+        const w = WATCH_MODELS.find(x => x.id === state.selections['watch-model']) || WATCH_MODELS[4];
+        return w.name;
+      }
+      if (item.type === 'concert') {
+        const c = CONCERT_OPTIONS.find(x => x.id === state.selections['concert-opt']) || CONCERT_OPTIONS[0];
+        return `Concert: ${c.name}`;
+      }
+      if (item.type === 'club') {
+        const cl = CLUB_TABLES.find(x => x.id === state.selections['club-opt']) || CLUB_TABLES[0];
+        return `VIP Table: ${cl.name}`;
+      }
+      if (item.type === 'toto') {
+        const bet = TOTO_BET_TYPES.find(b => b.id === state.selections['toto-type']) || TOTO_BET_TYPES[0];
+        const draw = TOTO_DRAWS.find(d => d.id === state.selections['toto-draws']) || TOTO_DRAWS[0];
+        return `TOTO ${bet.name} × ${draw.label}`;
       }
       return item.name;
     }
@@ -751,11 +1111,17 @@
       let monthlyDividends = 0;
 
       ITEMS.forEach(item => {
+        if (item.type === 'cars') {
+          const carQty = state.quantities['cars-garage'] || 0;
+          if (carQty > 0) spent += getItemPrice(item) * carQty;
+          return;
+        }
         const qty = state.quantities[item.id] || 0;
         if (qty > 0) {
           spent += getItemPrice(item) * qty;
-          if (item.monthlyDividend) {
-            monthlyDividends += item.monthlyDividend * qty;
+          const div = getItemMonthlyDividend(item);
+          if (div > 0) {
+            monthlyDividends += div * qty;
           }
         }
       });
@@ -770,6 +1136,8 @@
         const res = await fetch('./data.json', { cache: 'no-store' });
         if (!res.ok) return;
         const data = await res.json();
+        let shouldRerender = false;
+
         if (data.liveJackpot && typeof data.liveJackpot === 'number') {
           PRESETS.live.jackpot = data.liveJackpot;
           if (data.liveDrawLabel) {
@@ -782,8 +1150,39 @@
           if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
           if (lbl) lbl.textContent = data.updatedAt ? `Synced ${data.updatedAt}` : 'Live Synced';
           if (lblMob) lblMob.textContent = data.updatedAt ? `Synced ${data.updatedAt}` : 'Live Synced';
-          updateSummaryUI();
         }
+
+        // Sync live MAS T-Bill rates if present
+        if (data.tbills) {
+          ['6m', '1y'].forEach(id => {
+            const incoming = data.tbills[id];
+            const target = TBILL_TENORS.find(t => t.id === id);
+            if (incoming && target && typeof incoming.yieldPct === 'number') {
+              if (incoming.label) target.label = incoming.label;
+              target.yieldPct = incoming.yieldPct;
+              target.monthly = typeof incoming.monthly === 'number'
+                ? incoming.monthly
+                : Math.round(((50000 * (incoming.yieldPct / 100)) / 12) * 100) / 100;
+              if (incoming.note) target.note = incoming.note;
+              shouldRerender = true;
+            }
+          });
+        }
+
+        // Sync live MAS SSB rate if present
+        if (data.ssb && typeof data.ssb.yieldPct === 'number') {
+          const ssbItem = ITEMS.find(i => i.id === 'ssb');
+          if (ssbItem) {
+            if (data.ssb.note) ssbItem.subtext = data.ssb.note;
+            ssbItem.monthlyDividend = typeof data.ssb.monthly === 'number'
+              ? data.ssb.monthly
+              : Math.round(((50000 * (data.ssb.yieldPct / 100)) / 12) * 100) / 100;
+            shouldRerender = true;
+          }
+        }
+
+        if (shouldRerender) renderItemsGrid();
+        updateSummaryUI();
       } catch (err) {
         // Fallback gracefully to Dec 2026 Snapshot
       }
@@ -839,13 +1238,163 @@
     }
 
     function renderSelectorsHTML(item) {
-      if (item.type === 'car') {
+      if (item.type === 'cars') {
+        return `
+          <div class="mt-2.5 space-y-2">
+            ${state.cars.map((slot, idx) => `
+              <div class="flex items-center gap-1.5">
+                <select data-car-slot="${slot.id}" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+                  ${CAR_MODELS.map(c => `<option value="${c.id}" ${c.id === slot.modelId ? 'selected' : ''}>${c.name} — ${formatSGD(c.price)}</option>`).join('')}
+                </select>
+                ${state.cars.length > 1 ? `
+                  <button type="button" data-remove-car="${slot.id}" class="remove-car-btn w-7 h-7 rounded-lg bg-stone-100 hover:bg-red-100 hover:text-crimson text-stone-500 font-bold text-xs transition shrink-0" title="Remove car">×</button>
+                ` : ''}
+              </div>
+            `).join('')}
+            <button type="button" id="addCarBtn" class="w-full py-1.5 px-2.5 rounded-lg border border-dashed border-stone-300 bg-stone-50/70 hover:bg-red-50 hover:border-crimson/40 hover:text-crimson text-[11px] font-bold text-stone-600 transition">
+              + Add Another Car
+            </button>
+          </div>
+        `;
+      }
+      if (item.type === 'landed') {
+        return `
+          <div class="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Property Type</label>
+              <select data-select-key="landed-type" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+                ${LANDED_TYPES.map(t => `<option value="${t.id}" ${t.id === state.selections['landed-type'] ? 'selected' : ''}>${t.name}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Region</label>
+              <select data-select-key="landed-area" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+                ${LANDED_AREAS.map(a => `<option value="${a.id}" ${a.id === state.selections['landed-area'] ? 'selected' : ''}>${a.name}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        `;
+      }
+      if (item.type === 'sgx') {
+        const stock = SGX_STOCKS.find(s => s.id === state.selections['sgx-stock']) || SGX_STOCKS[0];
+        const monthly = Math.round(getItemMonthlyDividend(item));
+        const quickBuys = item.quickBuys || [];
+        return `
+          <div class="mt-2.5 space-y-2">
+            <select data-select-key="sgx-stock" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+              ${SGX_STOCKS.map(s => `<option value="${s.id}" ${s.id === state.selections['sgx-stock'] ? 'selected' : ''}>${s.name} — ~${s.yieldPct}% p.a.</option>`).join('')}
+            </select>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border bg-amber-50/70 border-amber-200/80 text-amber-800 text-[10px] font-semibold truncate">
+                +${formatSGD(monthly)}/mo (${stock.yieldPct}% p.a.)
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                ${quickBuys.map(q => `
+                  <button type="button" data-quick-add="${q}" data-id="${item.id}" class="quick-buy-btn px-2 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-red-50 hover:border-crimson/40 hover:text-crimson active:scale-95 text-[10px] font-bold text-stone-600 transition">
+                    ${q === 'MAX' ? 'MAX' : `+${q}`}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (item.type === 'flight') {
+        const nights = getFlightNights();
+        return `
+          <div class="mt-2.5 space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Destination</label>
+                <select data-select-key="sq-dest" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+                  ${SQ_DESTINATIONS.map(d => `<option value="${d.id}" ${d.id === state.selections['sq-dest'] ? 'selected' : ''}>${d.name}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Cabin Class</label>
+                <select data-select-key="sq-class" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+                  ${SQ_CLASSES.map(c => `<option value="${c.id}" ${c.id === state.selections['sq-class'] ? 'selected' : ''}>${c.name}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Start Date</label>
+                <input type="date" data-select-key="sq-start" value="${state.selections['sq-start']}" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-[11px] font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">End Date (${nights > 0 ? nights + 'N' : 'Flight only'})</label>
+                <input type="date" data-select-key="sq-end" value="${state.selections['sq-end']}" min="${state.selections['sq-start']}" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-[11px] font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30" />
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (item.type === 'tbill') {
+        const tenor = TBILL_TENORS.find(t => t.id === state.selections['tbill-tenor']) || TBILL_TENORS[0];
+        const quickBuys = item.quickBuys || [];
+        return `
+          <div class="mt-2.5 space-y-2">
+            <select data-select-key="tbill-tenor" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+              ${TBILL_TENORS.map(t => `<option value="${t.id}" ${t.id === state.selections['tbill-tenor'] ? 'selected' : ''}>${t.label} — ${t.yieldPct}% p.a.</option>`).join('')}
+            </select>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border bg-amber-50/70 border-amber-200/80 text-amber-800 text-[10px] font-semibold truncate">
+                +${formatSGD(Math.round(tenor.monthly))}/mo · ${tenor.note}
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                ${quickBuys.map(q => `
+                  <button type="button" data-quick-add="${q}" data-id="${item.id}" class="quick-buy-btn px-2 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-red-50 hover:border-crimson/40 hover:text-crimson active:scale-95 text-[10px] font-bold text-stone-600 transition">
+                    ${q === 'MAX' ? 'MAX' : `+${q}`}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (item.type === 'watch') {
         return `
           <div class="mt-2.5">
-            <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Make & Model</label>
-            <select data-select-key="${item.id}" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
-              ${CAR_MODELS.map(c => `<option value="${c.id}" ${c.id === state.selections[item.id] ? 'selected' : ''}>${c.name} — ${formatSGD(c.price)}</option>`).join('')}
+            <select data-select-key="watch-model" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+              ${WATCH_MODELS.map(w => `<option value="${w.id}" ${w.id === state.selections['watch-model'] ? 'selected' : ''}>${w.name} — ${formatSGD(w.price)}</option>`).join('')}
             </select>
+          </div>
+        `;
+      }
+      if (item.type === 'concert') {
+        return `
+          <div class="mt-2.5">
+            <select data-select-key="concert-opt" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+              ${CONCERT_OPTIONS.map(c => `<option value="${c.id}" ${c.id === state.selections['concert-opt'] ? 'selected' : ''}>${c.name} — ${formatSGD(c.price)}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }
+      if (item.type === 'club') {
+        return `
+          <div class="mt-2.5">
+            <select data-select-key="club-opt" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+              ${CLUB_TABLES.map(cl => `<option value="${cl.id}" ${cl.id === state.selections['club-opt'] ? 'selected' : ''}>${cl.name} — ${formatSGD(cl.price)}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }
+      if (item.type === 'toto') {
+        return `
+          <div class="mt-2.5 grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Bet Type</label>
+              <select data-select-key="toto-type" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+                ${TOTO_BET_TYPES.map(b => `<option value="${b.id}" ${b.id === state.selections['toto-type'] ? 'selected' : ''}>${b.name} (${formatSGD(b.price)})</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Draws</label>
+              <select data-select-key="toto-draws" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+                ${TOTO_DRAWS.map(d => `<option value="${d.id}" ${d.id === state.selections['toto-draws'] ? 'selected' : ''}>${d.label}</option>`).join('')}
+              </select>
+            </div>
           </div>
         `;
       }
@@ -1060,6 +1609,36 @@
           updateSummaryUI(true);
         });
       });
+
+      // Wire up dynamic Car Garage selectors & Add/Remove buttons
+      grid.querySelectorAll('[data-car-slot]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const slotId = Number(sel.dataset.carSlot);
+          const slot = state.cars.find(c => c.id === slotId);
+          if (slot) slot.modelId = sel.value;
+          renderItemsGrid();
+          updateSummaryUI(true);
+        });
+      });
+
+      const addCarBtn = grid.querySelector('#addCarBtn');
+      if (addCarBtn) {
+        addCarBtn.addEventListener('click', () => {
+          state.cars.push({ id: state.nextCarId++, modelId: 'atto3' });
+          if (!state.quantities['cars-garage']) state.quantities['cars-garage'] = 1;
+          renderItemsGrid();
+          updateSummaryUI(true);
+        });
+      }
+
+      grid.querySelectorAll('.remove-car-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const slotId = Number(btn.dataset.removeCar);
+          state.cars = state.cars.filter(c => c.id !== slotId);
+          renderItemsGrid();
+          updateSummaryUI(true);
+        });
+      });
     }
 
     function updateSummaryUI(animateBalance) {
@@ -1268,6 +1847,8 @@
 
     document.getElementById('resetBtn').addEventListener('click', () => {
       state.quantities = {};
+      state.cars = [{ id: 1, modelId: 'atto3' }];
+      state.nextCarId = 2;
       renderItemsGrid();
       updateSummaryUI();
     });
