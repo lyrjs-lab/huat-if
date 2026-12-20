@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>huat-if.app — Spend Your TOTO Jackpot</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter & JetBrains Mono fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Courier New', 'monospace'],
+          },
+          colors: {
+            stoneBg: '#F6F5F0',
+            crimson: '#D92626',
+            huatGold: '#D99B00',
+            emeraldSg: '#059669',
+            ink: '#111111',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F6F5F0;
+      color: #111111;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #E5E3DA;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #D92626;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .balance-pop {
+      animation: pop 0.18s ease-out;
+    }
+
+    .receipt-paper {
+      position: relative;
+      background: #FFFDF8;
+      background-image: radial-gradient(rgba(0,0,0,0.025) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    .receipt-edge-top,
+    .receipt-edge-bottom {
+      height: 10px;
+      width: 100%;
+      background-repeat: repeat-x;
+      background-size: 16px 10px;
+    }
+    .receipt-edge-top {
+      background-image: linear-gradient(135deg, #FFFDF8 50%, transparent 50%),
+                        linear-gradient(225deg, #FFFDF8 50%, transparent 50%);
+      background-position: 0 0;
+    }
+    .receipt-edge-bottom {
+      background-image: linear-gradient(45deg, transparent 50%, #FFFDF8 50%),
+                        linear-gradient(-45deg, transparent 50%, #FFFDF8 50%);
+      background-position: 0 0;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Live Sync Pill -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-crimson flex items-center justify-center text-white font-black text-sm shadow-sm">
+            發
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-black tracking-tight text-ink leading-none">
+                huat-if<span class="text-crimson">.app</span>
+              </h1>
+              <span id="syncPill" class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-stone-100 text-stone-600 border border-stone-200">
+                <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                <span id="syncLabel">Dec 2026 Snapshot</span>
+              </span>
+            </div>
+            <p class="text-[11px] text-stone-500 font-medium hidden sm:block">Singapore TOTO Jackpot Spending Simulator</p>
+          </div>
+        </div>
+
+        <!-- Live Balance & Passive Income Center -->
+        <div class="flex items-center gap-3 order-3 sm:order-2 w-full sm:w-auto justify-between sm:justify-center border-t sm:border-t-0 border-stone-100 pt-2 sm:pt-0">
+          <div class="flex flex-col sm:items-center">
+            <span class="text-[10px] uppercase tracking-wider font-bold text-stone-400">Remaining Balance</span>
+            <span id="balanceDisplay" class="text-2xl sm:text-3xl font-black tracking-tight tabular-nums font-mono text-emeraldSg transition-colors">
+              $2,500,000
+            </span>
+          </div>
+          <div id="dividendBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold tabular-nums shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-huatGold animate-pulse"></span>
+            <span id="dividendText">+$0/mo passive</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2 order-2 sm:order-3">
+          <button id="resetBtn" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600 bg-stone-100 hover:bg-stone-200 active:scale-95 transition">
+            Reset
+          </button>
+          <button id="receiptBtn" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-crimson hover:bg-red-700 active:scale-95 shadow-sm shadow-red-200 transition flex items-center gap-1.5">
+            <span>🧾</span>
+            <span>Get My Receipt</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated % Spent Progress Bar -->
+    <div class="w-full h-1.5 bg-stone-100 overflow-hidden">
+      <div id="progressBar" class="h-full bg-emeraldSg transition-all duration-300 ease-out" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Top Control Panel: The "Reality Check" Toggles -->
+    <section class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-4 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-ink flex items-center gap-2">
+            <span>⚖️</span> Reality Check Controls
+          </h2>
+          <p class="text-xs text-stone-500">Test the actual math before you resign from your job tomorrow.</p>
+        </div>
+        <span id="syncPillMobile" class="sm:hidden inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-stone-100 text-stone-600 border border-stone-200">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+          <span id="syncLabelMobile">Dec 2026 Snapshot</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- 1. Jackpot Draw Preset Selector -->
+        <div class="space-y-2">
+          <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">1. Draw Preset</label>
+          <div class="grid grid-cols-1 gap-1.5" id="presetContainer">
+            <button data-preset-key="live" class="preset-btn text-left px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-center justify-between border-crimson bg-red-50/70 text-crimson">
+              <span id="livePresetLabel">Mon 21 Dec (Est. $2.5M)</span>
+              <span class="text-[10px] font-bold uppercase bg-crimson text-white px-1.5 py-0.5 rounded">Live</span>
+            </button>
+            <button data-preset-key="newyear" class="preset-btn text-left px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-center justify-between border-stone-200 bg-white text-stone-700 hover:bg-stone-50">
+              <span>New Year Draw ($5M)</span>
+              <span class="text-[10px] text-stone-400">Jan 1</span>
+            </button>
+            <button data-preset-key="hongbao" class="preset-btn text-left px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-center justify-between border-stone-200 bg-white text-stone-700 hover:bg-stone-50">
+              <span>Hongbao Snowball ($10M)</span>
+              <span class="text-[10px] text-stone-400">Peak</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Prize Group Selector -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">2. Prize Group</label>
+            <span id="groupCaption" class="text-[11px] font-semibold text-amber-700">38% pool · 6 winning numbers</span>
+          </div>
+          <div class="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-4 gap-1.5" id="groupContainer"></div>
+          <p id="groupSubnote" class="text-[11px] text-stone-500 italic hidden"></p>
+        </div>
+
+        <!-- 3. Ticket Split / Share Toggle -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-stone-500">3. Split Among Winners</label>
+            <span id="splitLabel" class="text-xs font-bold text-ink tabular-nums">1 winner (Solo)</span>
+          </div>
+          <div class="px-1">
+            <input type="range" id="splitSlider" min="1" max="10" value="1" class="w-full" />
+            <div class="flex justify-between text-[10px] text-stone-400 font-medium mt-1 tabular-nums">
+              <span>1 (Solo)</span>
+              <span>5</span>
+              <span>10</span>
+            </div>
+          </div>
+          <button id="itotoBtn" class="w-full px-3 py-2.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-amber-50 hover:border-amber-300 transition flex items-center justify-between text-left">
+            <div>
+              <div class="text-xs font-bold text-ink flex items-center gap-1.5">
+                <span>🎟️</span> iTOTO (1/28 share)
+              </div>
+              <div class="text-[10px] text-stone-500">Classic Singaporean anticlimax</div>
+            </div>
+            <span id="itotoStatus" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-200 text-stone-600">OFF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Take-Home Summary Strip -->
+      <div class="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-stone-500">Your take-home:</span>
+          <span id="takeHomeDisplay" class="font-black text-ink text-base tabular-nums font-mono">$2,500,000</span>
+        </div>
+        <div id="breakdownMath" class="text-xs text-stone-500 font-mono bg-stone-50 px-2.5 py-1 rounded-lg border border-stone-200/70">
+          $2,500,000 ÷ 1 winner
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filter Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryTabs"></div>
+
+    <!-- Item Grid -->
+    <section id="itemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+
+    <!-- Disclaimer Footer -->
+    <footer class="mt-8 pt-6 border-t border-stone-200/80 text-center space-y-2 pb-8">
+      <p class="text-[11px] text-stone-500 max-w-xl mx-auto leading-relaxed">
+        Built for fun in SG · Not affiliated with Singapore Pools · For entertainment only · Prices are indicative benchmarks.
+      </p>
+      <p class="text-[11px] font-bold text-stone-400 tracking-wide">huat-if.app</p>
+    </footer>
+  </main>
+
+  <!-- Thermal Receipt Modal -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="relative w-full max-w-md my-auto">
+      <div class="receipt-edge-top"></div>
+
+      <div class="receipt-paper px-6 py-5 shadow-2xl font-mono text-ink text-xs space-y-4">
+        <div class="text-center space-y-1">
+          <div class="text-lg font-black tracking-tight">HUAT-IF.APP · TOTO RECEIPT</div>
+          <div class="text-[11px] text-stone-600" id="receiptDrawLine">Mon 21 Dec (Est. $2.5M)</div>
+          <div class="text-[11px] font-bold" id="receiptGroupLine">Group 1 · Split 1/1 (Solo)</div>
+          <div class="text-[10px] text-stone-500" id="receiptDateLine"></div>
+        </div>
+
+        <div class="border-t border-dashed border-stone-400"></div>
+
+        <!-- Itemized List -->
+        <div id="receiptItems" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+
+        <div class="border-t border-dashed border-stone-400"></div>
+
+        <!-- Totals -->
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between">
+            <span>TAKE-HOME PRIZE</span>
+            <span class="font-bold tabular-nums" id="receiptPrize">$0</span>
+          </div>
+          <div class="flex justify-between">
+            <span>TOTAL SPENT</span>
+            <span class="font-bold tabular-nums" id="receiptSpent">$0</span>
+          </div>
+          <div class="flex justify-between text-sm font-black pt-1 border-t border-stone-300">
+            <span id="receiptBalanceLabel">REMAINING</span>
+            <span class="tabular-nums" id="receiptBalance">$0</span>
+          </div>
+          <div id="receiptDividendRow" class="hidden flex justify-between text-emerald-700 font-bold pt-1">
+            <span>PASSIVE INCOME</span>
+            <span class="tabular-nums" id="receiptDividends">+$0/mo</span>
+          </div>
+        </div>
+
+        <div class="border-t border-dashed border-stone-400"></div>
+
+        <!-- Verdict -->
+        <div class="bg-stone-100/90 border border-stone-300 rounded-lg p-3 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-stone-500 font-bold mb-1">Verdict</div>
+          <p id="receiptVerdict" class="font-bold text-xs leading-snug text-ink"></p>
+        </div>
+
+        <!-- Inline SVG Barcode -->
+        <div class="pt-1 flex flex-col items-center space-y-1">
+          <svg class="w-48 h-10" viewBox="0 0 200 40" fill="#111111" aria-hidden="true">
+            <rect x="2" y="0" width="3" height="40"/><rect x="7" y="0" width="1" height="40"/><rect x="11" y="0" width="4" height="40"/>
+            <rect x="18" y="0" width="2" height="40"/><rect x="23" y="0" width="1" height="40"/><rect x="27" y="0" width="5" height="40"/>
+            <rect x="35" y="0" width="2" height="40"/><rect x="40" y="0" width="3" height="40"/><rect x="46" y="0" width="1" height="40"/>
+            <rect x="50" y="0" width="4" height="40"/><rect x="57" y="0" width="2" height="40"/><rect x="62" y="0" width="3" height="40"/>
+            <rect x="68" y="0" width="1" height="40"/><rect x="72" y="0" width="5" height="40"/><rect x="80" y="0" width="2" height="40"/>
+            <rect x="85" y="0" width="1" height="40"/><rect x="89" y="0" width="3" height="40"/><rect x="95" y="0" width="4" height="40"/>
+            <rect x="102" y="0" width="1" height="40"/><rect x="106" y="0" width="2" height="40"/><rect x="111" y="0" width="5" height="40"/>
+            <rect x="119" y="0" width="2" height="40"/><rect x="124" y="0" width="3" height="40"/><rect x="130" y="0" width="1" height="40"/>
+            <rect x="134" y="0" width="4" height="40"/><rect x="141" y="0" width="2" height="40"/><rect x="146" y="0" width="1" height="40"/>
+            <rect x="150" y="0" width="5" height="40"/><rect x="158" y="0" width="2" height="40"/><rect x="163" y="0" width="3" height="40"/>
+            <rect x="169" y="0" width="1" height="40"/><rect x="173" y="0" width="4" height="40"/><rect x="180" y="0" width="2" height="40"/>
+            <rect x="185" y="0" width="3" height="40"/><rect x="191" y="0" width="2" height="40"/><rect x="195" y="0" width="3" height="40"/>
+          </svg>
+          <div class="text-[9px] text-stone-500 tracking-widest" id="receiptSerial">HUAT-2026-000000</div>
+        </div>
+
+        <div class="text-center text-[10px] text-stone-500 border-t border-dashed border-stone-300 pt-2">
+          Not affiliated with Singapore Pools · For entertainment only
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2 pt-2 font-sans">
+          <button id="copyReceiptBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-crimson hover:bg-red-700 text-white font-bold text-xs transition active:scale-95">
+            Copy Receipt Text
+          </button>
+          <button id="closeReceiptBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-stone-200 hover:bg-stone-300 text-ink font-bold text-xs transition active:scale-95">
+            Close & Keep Spending
+          </button>
+        </div>
+      </div>
+
+      <div class="receipt-edge-bottom"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2.5 rounded-xl bg-ink text-white text-xs font-semibold shadow-lg">
+    Copied receipt to clipboard!
+  </div>
+
+  <script>
+    // --- Default Configuration & Benchmarks (Dec 2026 Snapshot) ---
+    const CATEGORIES = [
+      'All',
+      'Property & Cars',
+      'Investments & Income',
+      'Flexes & Travel',
+      'Everyday SG'
+    ];
+
+    const PRIZE_GROUPS = [
+      { id: 1, label: 'Grp 1', desc: '38% pool · 6 winning numbers', fixed: false },
+      { id: 2, label: 'Grp 2', desc: '8% pool · 5 + add. number', fixed: false, ratio: 8 / 38 },
+      { id: 3, label: 'Grp 3', desc: '5.5% pool · 5 winning numbers', fixed: false, ratio: 5.5 / 38 / 25 },
+      { id: 4, label: 'Grp 4', desc: '3% pool · 4 + add. number', fixed: false, ratio: 3 / 38 / 120 },
+      { id: 5, label: 'Grp 5', desc: 'Fixed $50', fixed: true, amount: 50, cheek: 'Enough for cai png with fish, bro.' },
+      { id: 6, label: 'Grp 6', desc: 'Fixed $25', fixed: true, amount: 25, cheek: 'Two Grab rides or three Ya Kun sets.' },
+      { id: 7, label: 'Grp 7', desc: 'Fixed $10', fixed: true, amount: 10, cheek: 'At least you covered 10 QuickPicks.' }
+    ];
+
+    const CAR_MODELS = [
+      { id: 'altis', name: 'Toyota Corolla Altis', price: 178000 },
+      { id: 'atto3', name: 'BYD Atto 3', price: 175000 },
+      { id: 'civic', name: 'Honda Civic e:HEV', price: 215000 },
+      { id: 'bmw318', name: 'BMW 318i', price: 278000 },
+      { id: 'modely', name: 'Tesla Model Y', price: 218000 },
+      { id: 'e200', name: 'Mercedes-Benz E200', price: 375000 },
+      { id: '911', name: 'Porsche 911 Carrera', price: 690000 },
+      { id: 'roma', name: 'Ferrari Roma', price: 1180000 },
+      { id: 'revuelto', name: 'Lamborghini Revuelto', price: 2750000 }
+    ];
+
+    const HDB_TOWNS = [
+      { id: 'woodlands', name: 'Woodlands', base4Room: 540000 },
+      { id: 'jurong-west', name: 'Jurong West', base4Room: 560000 },
+      { id: 'punggol', name: 'Punggol', base4Room: 620000 },
+      { id: 'tampines', name: 'Tampines', base4Room: 650000 },
+      { id: 'toa-payoh', name: 'Toa Payoh', base4Room: 780000 },
+      { id: 'bishan', name: 'Bishan', base4Room: 810000 },
+      { id: 'marine-parade', name: 'Marine Parade', base4Room: 770000 },
+      { id: 'queenstown', name: 'Queenstown', base4Room: 860000 },
+      { id: 'bukit-merah', name: 'Bukit Merah', base4Room: 840000 }
+    ];
+
+    const HDB_TYPES = [
+      { id: '3rm', name: '3-Room', mult: 0.78 },
+      { id: '4rm', name: '4-Room', mult: 1.00 },
+      { id: '5rm', name: '5-Room', mult: 1.24 },
+      { id: 'exec', name: 'Executive / Maisonette', mult: 1.48 }
+    ];
+
+    const CONDO_DISTRICTS = [
+      { id: 'd19', name: 'D19/D18 OCR — Tampines/Hougang', psf: 1850 },
+      { id: 'd15', name: 'D15 RCR — East Coast/Marine Parade', psf: 2350 },
+      { id: 'd03', name: 'D03/D12 RCR — Queenstown/Bishan', psf: 2450 },
+      { id: 'd09', name: 'D09/D10 CCR — Orchard/Bukit Timah', psf: 3150 },
+      { id: 'd04', name: 'D04 — Sentosa Cove', psf: 2250 }
+    ];
+
+    const CONDO_SIZES = [
+      { id: '2br', name: '2-Bedroom (~700 sqft)', sqft: 700 },
+      { id: '3br', name: '3-Bedroom (~1,100 sqft)', sqft: 1100 },
+      { id: '4br', name: '4-Bedroom (~1,500 sqft)', sqft: 1500 },
+      { id: 'ph', name: 'Penthouse (~3,000 sqft)', sqft: 3000 }
+    ];
+
+    const CAI_PNG_DAILY_PRICE = 6.50;
+    const CAI_PNG_DURATIONS = [
+      { id: '1', label: '1 Year', years: 1 },
+      { id: '5', label: '5 Years', years: 5 },
+      { id: '10', label: '10 Years', years: 10 },
+      { id: '20', label: '20 Years', years: 20 },
+      { id: '30', label: '30 Years', years: 30 },
+      { id: '50', label: '50 Years', years: 50 },
+      { id: '60', label: 'Lifetime (60 Years)', years: 60 }
+    ];
+
+    const PRESETS = {
+      live: { label: 'Mon 21 Dec (Est. $2.5M)', jackpot: 2500000 },
+      newyear: { label: 'New Year Draw ($5M)', jackpot: 5000000 },
+      hongbao: { label: 'Hongbao Snowball ($10M)', jackpot: 10000000 }
+    };
+
+    const ITEMS = [
+      // Property & Cars
+      {
+        id: 'hdb-resale',
+        type: 'hdb',
+        category: 'Property & Cars',
+        emoji: '🏢',
+        name: 'Resale HDB Flat',
+        subtext: 'Estimated median resale by town & flat type.',
+        refLabel: 'HDB Ref ↗',
+        refUrl: 'https://www.hdb.gov.sg/cs/infoweb/residential/buying-a-flat/resale/getting-started/resale-statistics'
+      },
+      {
+        id: 'condo-sg',
+        type: 'condo',
+        category: 'Property & Cars',
+        emoji: '🏙️',
+        name: 'Private Condominium',
+        subtext: 'Estimated price by district PSF & unit size.',
+        refLabel: 'URA Ref ↗',
+        refUrl: 'https://www.ura.gov.sg/'
+      },
+      {
+        id: 'gcb',
+        type: 'standard',
+        category: 'Property & Cars',
+        emoji: '🏰',
+        name: 'Good Class Bungalow (GCB)',
+        subtext: 'Core Nassim / Cluny benchmark. Good luck.',
+        price: 38000000,
+        statChip: '≈ 58 Resale 4-Room HDBs in Tampines',
+        quickBuys: [1, 'MAX'],
+        refLabel: 'GCB Ref ↗',
+        refUrl: 'https://www.ura.gov.sg/'
+      },
+      {
+        id: 'car-1',
+        type: 'car',
+        category: 'Property & Cars',
+        emoji: '🚗',
+        name: 'Car Slot #1',
+        subtext: 'On-the-road price incl. COE (Dec 2026 est.).',
+        refLabel: 'COE Ref ↗',
+        refUrl: 'https://onemotoring.lta.gov.sg/'
+      },
+      {
+        id: 'car-2',
+        type: 'car',
+        category: 'Property & Cars',
+        emoji: '🏎️',
+        name: 'Car Slot #2',
+        subtext: 'Weekend toy / second car incl. COE.',
+        refLabel: 'COE Ref ↗',
+        refUrl: 'https://onemotoring.lta.gov.sg/'
+      },
+
+      // Investments & Income
+      {
+        id: 'dbs-shares',
+        type: 'standard',
+        category: 'Investments & Income',
+        emoji: '🏦',
+        name: 'DBS Bank Shares ($100k lot)',
+        subtext: 'Est. ~5.2% p.a. dividend yield.',
+        price: 100000,
+        monthlyDividend: 433.33,
+        quickBuys: [5, 10, 'MAX'],
+        refLabel: 'SGX Ref ↗',
+        refUrl: 'https://www.sgx.com/'
+      },
+      {
+        id: 'tbill',
+        type: 'standard',
+        category: 'Investments & Income',
+        emoji: '📜',
+        name: '6-Month SG T-Bills ($50k)',
+        subtext: 'Est. ~3.0% p.a. yield (MAS benchmark).',
+        price: 50000,
+        monthlyDividend: 125.00,
+        quickBuys: [5, 10, 'MAX'],
+        refLabel: 'MAS Ref ↗',
+        refUrl: 'https://www.mas.gov.sg/bonds-and-bills/singapore-government-t-bills'
+      },
+      {
+        id: 'ssb',
+        type: 'standard',
+        category: 'Investments & Income',
+        emoji: '🇸🇬',
+        name: 'Singapore Savings Bonds ($50k)',
+        subtext: 'Est. ~2.8% p.a. 10-year avg return.',
+        price: 50000,
+        monthlyDividend: 116.67,
+        quickBuys: [5, 10, 'MAX'],
+        refLabel: 'MAS Ref ↗',
+        refUrl: 'https://www.mas.gov.sg/bonds-and-bills/singapore-savings-bonds'
+      },
+      {
+        id: 'sti-etf',
+        type: 'standard',
+        category: 'Investments & Income',
+        emoji: '📈',
+        name: 'STI ETF ($100k lot)',
+        subtext: 'Est. ~4.2% p.a. dividend yield.',
+        price: 100000,
+        monthlyDividend: 350.00,
+        quickBuys: [5, 10, 'MAX'],
+        refLabel: 'SGX Ref ↗',
+        refUrl: 'https://www.sgx.com/'
+      },
+
+      // Flexes & Travel
+      {
+        id: 'tokyo-biz',
+        type: 'standard',
+        category: 'Flexes & Travel',
+        emoji: '✈️',
+        name: 'SQ Business Class to Tokyo',
+        subtext: 'Round-trip return ticket per person.',
+        price: 4800,
+        statChip: '≈ 16 economy trips to Bangkok',
+        quickBuys: [2, 5, 10],
+        refLabel: 'SQ Ref ↗',
+        refUrl: 'https://www.singaporeair.com/'
+      },
+      {
+        id: 'rolex',
+        type: 'standard',
+        category: 'Flexes & Travel',
+        emoji: '⌚',
+        name: 'Rolex Submariner Date',
+        subtext: 'AD retail benchmark in Singapore.',
+        price: 15250,
+        statChip: '≈ 2,346 plates of cai png (w/ fish)',
+        quickBuys: [1, 5, 'MAX'],
+        refLabel: 'Ref ↗',
+        refUrl: 'https://www.rolex.com/'
+      },
+      {
+        id: 'jumbo',
+        type: 'standard',
+        category: 'Flexes & Travel',
+        emoji: '🦀',
+        name: 'Jumbo Seafood Table (10 pax)',
+        subtext: 'Chilli crab, cereal prawns & wine.',
+        price: 1200,
+        statChip: '≈ $120/pax before GST guilt',
+        quickBuys: [5, 10, 'MAX'],
+        refLabel: 'Ref ↗',
+        refUrl: 'https://www.jumboseafood.com.sg/'
+      },
+
+      // Everyday SG
+      {
+        id: 'lifetime-caipng',
+        type: 'caipng',
+        category: 'Everyday SG',
+        emoji: '🍛',
+        name: 'Cai Png (with fish!)',
+        subtext: '1 meal/day at $6.50 × 365 days.',
+        refLabel: 'Ref ↗',
+        refUrl: 'https://www.singstat.gov.sg/'
+      },
+      {
+        id: 'yakun',
+        type: 'standard',
+        category: 'Everyday SG',
+        emoji: '🍞',
+        name: 'Ya Kun Kaya Toast Set A',
+        subtext: 'Toast, 2 soft-boiled eggs & kopi.',
+        price: 6.30,
+        statChip: '1 full year daily ≈ $2,300',
+        quickBuys: [10, 100, 'MAX'],
+        refLabel: 'Ref ↗',
+        refUrl: 'https://www.yakun.com/'
+      },
+      {
+        id: 'quickpick',
+        type: 'standard',
+        category: 'Everyday SG',
+        emoji: '🎫',
+        name: 'TOTO Ordinary QuickPick',
+        subtext: 'Roll it right back into the dream.',
+        price: 1,
+        statChip: 'Grp 1 odds: 1 in 13,983,816',
+        quickBuys: [10, 100, 'MAX'],
+        refLabel: 'Ref ↗',
+        refUrl: 'https://www.singaporepools.com.sg/'
+      }
+    ];
+
+    // --- App State ---
+    const state = {
+      presetKey: 'live',
+      groupId: 1,
+      splitCount: 1,
+      isItoto: false,
+      activeCategory: 'All',
+      quantities: {},
+      selections: {
+        'car-1': 'altis',
+        'car-2': '911',
+        'hdb-town': 'tampines',
+        'hdb-type': '4rm',
+        'condo-dist': 'd15',
+        'condo-size': '3br',
+        'caipng-years': '30'
+      }
+    };
+
+    // --- Formatting Helpers ---
+    function formatSGD(num, decimals) {
+      const sign = num < 0 ? '-' : '';
+      const abs = Math.abs(num);
+      const showDecimals = decimals !== undefined ? decimals : (abs > 0 && abs < 100 && !Number.isInteger(abs) ? 2 : 0);
+      return sign + '$' + abs.toLocaleString('en-SG', {
+        minimumFractionDigits: showDecimals,
+        maximumFractionDigits: showDecimals
+      });
+    }
+
+    function getPrizeInfo() {
+      const preset = PRESETS[state.presetKey] || PRESETS.live;
+      const group = PRIZE_GROUPS.find(g => g.id === state.groupId) || PRIZE_GROUPS[0];
+      let poolAmount = preset.jackpot;
+      let label = '';
+
+      if (group.fixed) {
+        return {
+          takeHome: group.amount,
+          mathText: `Fixed prize (${group.label})`,
+          group,
+          preset
+        };
+      }
+
+      if (group.id === 1) {
+        poolAmount = preset.jackpot;
+      } else {
+        poolAmount = Math.max(100, Math.round(preset.jackpot * group.ratio));
+      }
+
+      const divisor = state.isItoto ? 28 : state.splitCount;
+      const takeHome = Math.round(poolAmount / divisor);
+      if (state.isItoto) {
+        label = `${formatSGD(poolAmount)} ÷ 28 (iTOTO share)`;
+      } else if (state.splitCount > 1) {
+        label = `${formatSGD(poolAmount)} ÷ ${state.splitCount} winners`;
+      } else {
+        label = `${formatSGD(poolAmount)} ÷ 1 winner`;
+      }
+
+      return { takeHome, mathText: label, group, preset };
+    }
+
+    function getItemPrice(item) {
+      if (item.type === 'car') {
+        const modelId = state.selections[item.id];
+        const car = CAR_MODELS.find(c => c.id === modelId) || CAR_MODELS[0];
+        return car.price;
+      }
+      if (item.type === 'hdb') {
+        const town = HDB_TOWNS.find(t => t.id === state.selections['hdb-town']) || HDB_TOWNS[0];
+        const flat = HDB_TYPES.find(f => f.id === state.selections['hdb-type']) || HDB_TYPES[1];
+        return Math.round((town.base4Room * flat.mult) / 1000) * 1000;
+      }
+      if (item.type === 'condo') {
+        const dist = CONDO_DISTRICTS.find(d => d.id === state.selections['condo-dist']) || CONDO_DISTRICTS[0];
+        const size = CONDO_SIZES.find(s => s.id === state.selections['condo-size']) || CONDO_SIZES[1];
+        return Math.round((dist.psf * size.sqft) / 1000) * 1000;
+      }
+      if (item.type === 'caipng') {
+        const dur = CAI_PNG_DURATIONS.find(d => d.id === state.selections['caipng-years']) || CAI_PNG_DURATIONS[4];
+        return Math.round(CAI_PNG_DAILY_PRICE * 365 * dur.years * 100) / 100;
+      }
+      return item.price;
+    }
+
+    function getItemDisplayName(item) {
+      if (item.type === 'car') {
+        const car = CAR_MODELS.find(c => c.id === state.selections[item.id]) || CAR_MODELS[0];
+        return `${car.name} (${item.id === 'car-1' ? 'Car #1' : 'Car #2'})`;
+      }
+      if (item.type === 'hdb') {
+        const town = HDB_TOWNS.find(t => t.id === state.selections['hdb-town']) || HDB_TOWNS[0];
+        const flat = HDB_TYPES.find(f => f.id === state.selections['hdb-type']) || HDB_TYPES[1];
+        return `Resale HDB: ${town.name} ${flat.name}`;
+      }
+      if (item.type === 'condo') {
+        const dist = CONDO_DISTRICTS.find(d => d.id === state.selections['condo-dist']) || CONDO_DISTRICTS[0];
+        const size = CONDO_SIZES.find(s => s.id === state.selections['condo-size']) || CONDO_SIZES[1];
+        const shortDist = dist.name.split('—')[0].trim();
+        const shortSize = size.name.split('(')[0].trim();
+        return `Condo: ${shortDist} · ${shortSize}`;
+      }
+      if (item.type === 'caipng') {
+        const dur = CAI_PNG_DURATIONS.find(d => d.id === state.selections['caipng-years']) || CAI_PNG_DURATIONS[4];
+        return `Cai Png w/ Fish (${dur.label})`;
+      }
+      return item.name;
+    }
+
+    function getTotals() {
+      const { takeHome } = getPrizeInfo();
+      let spent = 0;
+      let monthlyDividends = 0;
+
+      ITEMS.forEach(item => {
+        const qty = state.quantities[item.id] || 0;
+        if (qty > 0) {
+          spent += getItemPrice(item) * qty;
+          if (item.monthlyDividend) {
+            monthlyDividends += item.monthlyDividend * qty;
+          }
+        }
+      });
+
+      const remaining = Math.round((takeHome - spent) * 100) / 100;
+      return { takeHome, spent, remaining, monthlyDividends };
+    }
+
+    // --- Live Data Sync (Optional ./data.json) ---
+    async function tryLoadLiveData() {
+      try {
+        const res = await fetch('./data.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.liveJackpot && typeof data.liveJackpot === 'number') {
+          PRESETS.live.jackpot = data.liveJackpot;
+          if (data.liveDrawLabel) {
+            PRESETS.live.label = data.liveDrawLabel;
+            document.getElementById('livePresetLabel').textContent = data.liveDrawLabel;
+          }
+          const dot = document.getElementById('syncDot');
+          const lbl = document.getElementById('syncLabel');
+          const lblMob = document.getElementById('syncLabelMobile');
+          if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+          if (lbl) lbl.textContent = data.updatedAt ? `Synced ${data.updatedAt}` : 'Live Synced';
+          if (lblMob) lblMob.textContent = data.updatedAt ? `Synced ${data.updatedAt}` : 'Live Synced';
+          updateSummaryUI();
+        }
+      } catch (err) {
+        // Fallback gracefully to Dec 2026 Snapshot
+      }
+    }
+
+    // --- Rendering Functions ---
+    function renderGroups() {
+      const container = document.getElementById('groupContainer');
+      container.innerHTML = PRIZE_GROUPS.map(g => {
+        const active = g.id === state.groupId;
+        return `
+          <button data-group-id="${g.id}" class="group-btn px-2 py-2 rounded-xl border text-xs font-bold transition ${
+            active
+              ? 'border-crimson bg-crimson text-white shadow-sm'
+              : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
+          }">
+            ${g.label}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.group-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.groupId = Number(btn.dataset.groupId);
+          renderGroups();
+          updateSummaryUI();
+        });
+      });
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === state.activeCategory;
+        return `
+          <button data-cat="${cat}" class="cat-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
+            active
+              ? 'bg-ink text-white border-ink shadow-sm'
+              : 'bg-white text-stone-600 border-stone-200 hover:bg-stone-50'
+          }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.cat;
+          renderCategoryTabs();
+          renderItemsGrid();
+        });
+      });
+    }
+
+    function renderSelectorsHTML(item) {
+      if (item.type === 'car') {
+        return `
+          <div class="mt-2.5">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Make & Model</label>
+            <select data-select-key="${item.id}" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+              ${CAR_MODELS.map(c => `<option value="${c.id}" ${c.id === state.selections[item.id] ? 'selected' : ''}>${c.name} — ${formatSGD(c.price)}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }
+      if (item.type === 'hdb') {
+        return `
+          <div class="mt-2.5 grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Town</label>
+              <select data-select-key="hdb-town" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+                ${HDB_TOWNS.map(t => `<option value="${t.id}" ${t.id === state.selections['hdb-town'] ? 'selected' : ''}>${t.name}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Flat Type</label>
+              <select data-select-key="hdb-type" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+                ${HDB_TYPES.map(f => `<option value="${f.id}" ${f.id === state.selections['hdb-type'] ? 'selected' : ''}>${f.name}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        `;
+      }
+      if (item.type === 'condo') {
+        return `
+          <div class="mt-2.5 grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">District</label>
+              <select data-select-key="condo-dist" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+                ${CONDO_DISTRICTS.map(d => `<option value="${d.id}" ${d.id === state.selections['condo-dist'] ? 'selected' : ''}>${d.name}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Unit Size</label>
+              <select data-select-key="condo-size" class="w-full px-2 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+                ${CONDO_SIZES.map(s => `<option value="${s.id}" ${s.id === state.selections['condo-size'] ? 'selected' : ''}>${s.name}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        `;
+      }
+      if (item.type === 'caipng') {
+        return `
+          <div class="mt-2.5">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-stone-400 mb-1">Duration</label>
+            <select data-select-key="caipng-years" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-crimson/30">
+              ${CAI_PNG_DURATIONS.map(d => `<option value="${d.id}" ${d.id === state.selections['caipng-years'] ? 'selected' : ''}>${d.label} — ${formatSGD(Math.round(CAI_PNG_DAILY_PRICE * 365 * d.years * 100) / 100)}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }
+      const statText = item.monthlyDividend
+        ? `+${formatSGD(Math.round(item.monthlyDividend))}/mo per lot`
+        : (item.statChip || '');
+      const quickBuys = item.quickBuys || [];
+      return `
+        <div class="mt-2.5 flex items-center justify-between gap-2 min-h-[46px]">
+          <div class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border ${item.monthlyDividend ? 'bg-amber-50/70 border-amber-200/80 text-amber-800' : 'bg-stone-50 border-stone-200/70 text-stone-600'} text-[10px] font-semibold truncate" title="${statText}">
+            ${statText}
+          </div>
+          ${quickBuys.length ? `
+            <div class="flex items-center gap-1 shrink-0">
+              ${quickBuys.map(q => `
+                <button
+                  type="button"
+                  data-quick-add="${q}"
+                  data-id="${item.id}"
+                  class="quick-buy-btn px-2 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-red-50 hover:border-crimson/40 hover:text-crimson active:scale-95 text-[10px] font-bold text-stone-600 transition"
+                >
+                  ${q === 'MAX' ? 'MAX' : `+${q}`}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function getSubtotalLineText(item, takeHome) {
+      const qty = state.quantities[item.id] || 0;
+      if (qty <= 0) return '$0 spent so far';
+      const sub = getItemPrice(item) * qty;
+      const pct = takeHome > 0 ? Math.round((sub / takeHome) * 1000) / 10 : 0;
+      return `Subtotal: ${formatSGD(sub)} (${pct}% of prize)`;
+    }
+
+    function renderItemsGrid() {
+      const grid = document.getElementById('itemsGrid');
+      const { takeHome } = getPrizeInfo();
+      const filtered = state.activeCategory === 'All'
+        ? ITEMS
+        : ITEMS.filter(i => i.category === state.activeCategory);
+
+      grid.innerHTML = filtered.map(item => {
+        const qty = state.quantities[item.id] || 0;
+        const price = getItemPrice(item);
+        return `
+          <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-4 flex flex-col justify-between transition hover:shadow-md">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-xl bg-stone-100 flex items-center justify-center text-xl shrink-0">
+                    ${item.emoji}
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <h3 class="text-sm font-extrabold text-ink leading-tight">${item.name}</h3>
+                    </div>
+                    <p class="text-[11px] text-stone-500 mt-0.5">${item.subtext}</p>
+                  </div>
+                </div>
+              </div>
+
+              ${renderSelectorsHTML(item)}
+
+              <div class="mt-3 flex items-center justify-between gap-2">
+                <span class="text-base font-black font-mono tabular-nums text-emeraldSg" data-price-for="${item.id}">
+                  ${formatSGD(price)}
+                </span>
+                <a href="${item.refUrl}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-stone-400 hover:text-crimson transition">
+                  ${item.refLabel}
+                </a>
+              </div>
+              <div class="mt-1 text-[10px] font-medium tabular-nums ${qty > 0 ? 'text-stone-600' : 'text-stone-400'}" data-subtotal-for="${item.id}">
+                ${getSubtotalLineText(item, takeHome)}
+              </div>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-stone-100 flex items-center gap-2">
+              <button data-action="dec" data-id="${item.id}" class="qty-btn w-10 h-9 rounded-xl bg-stone-100 hover:bg-stone-200 active:scale-95 font-black text-base text-ink transition">
+                −
+              </button>
+              <input
+                type="number"
+                min="0"
+                step="1"
+                value="${qty}"
+                data-qty-input="${item.id}"
+                aria-label="Quantity for ${item.name}"
+                class="flex-1 h-9 rounded-xl border border-stone-200 bg-stone-50 text-center font-mono font-bold text-sm text-ink tabular-nums focus:outline-none focus:ring-2 focus:ring-crimson/30"
+              />
+              <button data-action="inc" data-id="${item.id}" class="qty-btn w-10 h-9 rounded-xl bg-crimson hover:bg-red-700 active:scale-95 font-black text-base text-white transition">
+                +
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Wire up +/- buttons
+      grid.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const current = state.quantities[id] || 0;
+          const next = btn.dataset.action === 'inc' ? current + 1 : Math.max(0, current - 1);
+          state.quantities[id] = next;
+          const input = grid.querySelector(`[data-qty-input="${id}"]`);
+          if (input) input.value = next;
+          updateSummaryUI(true);
+        });
+      });
+
+      // Wire up quick-buy pills (+5, +10, MAX, etc.)
+      grid.querySelectorAll('.quick-buy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const item = ITEMS.find(i => i.id === id);
+          if (!item) return;
+          const mode = btn.dataset.quickAdd;
+          const current = state.quantities[id] || 0;
+          let next = current;
+
+          if (mode === 'MAX') {
+            const { remaining } = getTotals();
+            const unitPrice = getItemPrice(item);
+            if (remaining > 0 && unitPrice > 0) {
+              next = current + Math.floor(remaining / unitPrice);
+            }
+          } else {
+            next = current + (Number(mode) || 0);
+          }
+
+          state.quantities[id] = next;
+          const input = grid.querySelector(`[data-qty-input="${id}"]`);
+          if (input) input.value = next;
+          updateSummaryUI(true);
+        });
+      });
+
+      // Wire up editable quantity inputs
+      grid.querySelectorAll('[data-qty-input]').forEach(input => {
+        const applyValue = () => {
+          const id = input.dataset.qtyInput;
+          const parsed = Math.max(0, Math.floor(Number(input.value) || 0));
+          state.quantities[id] = parsed;
+          input.value = parsed;
+          updateSummaryUI(true);
+        };
+        input.addEventListener('change', applyValue);
+        input.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            applyValue();
+            input.blur();
+          }
+        });
+      });
+
+      // Wire up dropdown selectors
+      grid.querySelectorAll('[data-select-key]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const key = sel.dataset.selectKey;
+          state.selections[key] = sel.value;
+          renderItemsGrid();
+          updateSummaryUI(true);
+        });
+      });
+    }
+
+    function updateSummaryUI(animateBalance) {
+      const { takeHome, spent, remaining, monthlyDividends } = getTotals();
+      const { mathText, group } = getPrizeInfo();
+
+      const balEl = document.getElementById('balanceDisplay');
+      balEl.textContent = formatSGD(remaining);
+      balEl.classList.toggle('text-crimson', remaining < 0);
+      balEl.classList.toggle('text-emeraldSg', remaining >= 0);
+
+      if (animateBalance) {
+        balEl.classList.remove('balance-pop');
+        void balEl.offsetWidth;
+        balEl.classList.add('balance-pop');
+      }
+
+      const progressBar = document.getElementById('progressBar');
+      const pct = takeHome > 0 ? Math.min(100, (spent / takeHome) * 100) : 100;
+      progressBar.style.width = `${pct}%`;
+      progressBar.className = `h-full transition-all duration-300 ease-out ${remaining < 0 ? 'bg-crimson' : 'bg-emeraldSg'}`;
+
+      const divBadge = document.getElementById('dividendBadge');
+      const divText = document.getElementById('dividendText');
+      if (monthlyDividends > 0) {
+        divBadge.classList.remove('hidden');
+        divText.textContent = `+${formatSGD(Math.round(monthlyDividends))}/mo passive`;
+      } else {
+        divBadge.classList.add('hidden');
+      }
+
+      document.getElementById('takeHomeDisplay').textContent = formatSGD(takeHome);
+      document.getElementById('breakdownMath').textContent = mathText;
+      document.getElementById('groupCaption').textContent = group.desc;
+
+      // Update live subtotal lines on visible cards
+      ITEMS.forEach(item => {
+        const subEl = document.querySelector(`[data-subtotal-for="${item.id}"]`);
+        if (subEl) {
+          const qty = state.quantities[item.id] || 0;
+          subEl.textContent = getSubtotalLineText(item, takeHome);
+          subEl.className = `mt-1 text-[10px] font-medium tabular-nums ${qty > 0 ? 'text-stone-600' : 'text-stone-400'}`;
+        }
+      });
+
+      const subnote = document.getElementById('groupSubnote');
+      if (group.cheek) {
+        subnote.textContent = group.cheek;
+        subnote.classList.remove('hidden');
+      } else {
+        subnote.classList.add('hidden');
+      }
+
+      document.getElementById('splitLabel').textContent = state.isItoto
+        ? '1/28 iTOTO share'
+        : `${state.splitCount} ${state.splitCount === 1 ? 'winner (Solo)' : 'winners'}`;
+      document.getElementById('splitSlider').disabled = state.isItoto || group.fixed;
+      document.getElementById('splitSlider').classList.toggle('opacity-40', state.isItoto || group.fixed);
+
+      const itotoStatus = document.getElementById('itotoStatus');
+      const itotoBtn = document.getElementById('itotoBtn');
+      if (state.isItoto) {
+        itotoStatus.textContent = 'ON';
+        itotoStatus.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-crimson text-white';
+        itotoBtn.className = 'w-full px-3 py-2.5 rounded-xl border border-crimson bg-red-50/70 transition flex items-center justify-between text-left';
+      } else {
+        itotoStatus.textContent = 'OFF';
+        itotoStatus.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-200 text-stone-600';
+        itotoBtn.className = 'w-full px-3 py-2.5 rounded-xl border border-stone-200 bg-stone-50 hover:bg-amber-50 hover:border-amber-300 transition flex items-center justify-between text-left';
+      }
+    }
+
+    // --- Thermal Receipt Modal Logic ---
+    function getVerdict(remaining, monthlyDividends, spent) {
+      if (remaining < 0) return 'Congrats, you somehow bankrupted a TOTO win. MAS is calling.';
+      if (spent === 0) return 'Most disciplined Singaporean alive. Not a single dollar spent.';
+      if (monthlyDividends >= 8000) return `Certified Auntie Investor: ${formatSGD(Math.round(monthlyDividends))}/mo in passive income.`;
+      if (remaining === 0) return 'Exact $0.00 balance. Accountants weep tears of joy.';
+      if (remaining < 1000) return 'Literally spent to the last cai png. Respect.';
+      return 'Solid huat plan—still got buffer for kopi and next draw QuickPicks.';
+    }
+
+    function openReceipt() {
+      const { takeHome, spent, remaining, monthlyDividends } = getTotals();
+      const { preset, group } = getPrizeInfo();
+
+      document.getElementById('receiptDrawLine').textContent = preset.label;
+      document.getElementById('receiptGroupLine').textContent = group.fixed
+        ? `${group.label} · Fixed Prize`
+        : state.isItoto
+          ? `${group.label} · iTOTO (1/28 Share)`
+          : `${group.label} · Split 1/${state.splitCount}`;
+      document.getElementById('receiptDateLine').textContent = new Date().toLocaleString('en-SG');
+      document.getElementById('receiptSerial').textContent = `HUAT-${new Date().getFullYear()}-${String(Math.floor(100000 + Math.random() * 900000))}`;
+
+      const itemsEl = document.getElementById('receiptItems');
+      const bought = ITEMS.filter(i => (state.quantities[i.id] || 0) > 0);
+      if (bought.length === 0) {
+        itemsEl.innerHTML = `<div class="text-center text-stone-400 py-3">No items bought yet.</div>`;
+      } else {
+        itemsEl.innerHTML = bought.map(item => {
+          const qty = state.quantities[item.id];
+          const subtotal = getItemPrice(item) * qty;
+          return `
+            <div class="flex justify-between gap-2">
+              <span class="truncate">${qty}x ${getItemDisplayName(item)}</span>
+              <span class="font-bold tabular-nums shrink-0">${formatSGD(subtotal)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('receiptPrize').textContent = formatSGD(takeHome);
+      document.getElementById('receiptSpent').textContent = formatSGD(spent);
+      document.getElementById('receiptBalanceLabel').textContent = remaining < 0 ? 'OVER BUDGET' : 'REMAINING';
+      const rBal = document.getElementById('receiptBalance');
+      rBal.textContent = formatSGD(remaining);
+      rBal.className = `tabular-nums ${remaining < 0 ? 'text-crimson' : 'text-emeraldSg'}`;
+
+      const rDivRow = document.getElementById('receiptDividendRow');
+      if (monthlyDividends > 0) {
+        rDivRow.classList.remove('hidden');
+        document.getElementById('receiptDividends').textContent = `+${formatSGD(Math.round(monthlyDividends))}/mo`;
+      } else {
+        rDivRow.classList.add('hidden');
+      }
+
+      document.getElementById('receiptVerdict').textContent = getVerdict(remaining, monthlyDividends, spent);
+
+      const modal = document.getElementById('receiptModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReceipt() {
+      const modal = document.getElementById('receiptModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyReceiptText() {
+      const { takeHome, spent, remaining, monthlyDividends } = getTotals();
+      const { preset, group } = getPrizeInfo();
+      const lines = [
+        'HUAT-IF.APP · TOTO RECEIPT',
+        preset.label,
+        `${group.label} · ${state.isItoto ? 'iTOTO (1/28 share)' : `Split 1/${state.splitCount}`}`,
+        '----------------------'
+      ];
+      ITEMS.forEach(item => {
+        const qty = state.quantities[item.id] || 0;
+        if (qty > 0) {
+          lines.push(`${qty}x ${getItemDisplayName(item)} — ${formatSGD(getItemPrice(item) * qty)}`);
+        }
+      });
+      lines.push('----------------------');
+      lines.push(`Take-Home: ${formatSGD(takeHome)}`);
+      lines.push(`Spent: ${formatSGD(spent)}`);
+      lines.push(`${remaining < 0 ? 'Debt' : 'Remaining'}: ${formatSGD(remaining)}`);
+      if (monthlyDividends > 0) {
+        lines.push(`Passive Income: +${formatSGD(Math.round(monthlyDividends))}/mo`);
+      }
+      lines.push(`Verdict: ${getVerdict(remaining, monthlyDividends, spent)}`);
+      lines.push('https://huat-if.app');
+
+      const text = lines.join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    // --- Event Listeners ---
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.presetKey = btn.dataset.presetKey;
+        document.querySelectorAll('.preset-btn').forEach(b => {
+          const active = b.dataset.presetKey === state.presetKey;
+          b.className = `preset-btn text-left px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition flex items-center justify-between ${
+            active
+              ? 'border-crimson bg-red-50/70 text-crimson'
+              : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
+          }`;
+        });
+        updateSummaryUI();
+      });
+    });
+
+    document.getElementById('splitSlider').addEventListener('input', e => {
+      state.splitCount = Number(e.target.value);
+      updateSummaryUI();
+    });
+
+    document.getElementById('itotoBtn').addEventListener('click', () => {
+      state.isItoto = !state.isItoto;
+      updateSummaryUI();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      state.quantities = {};
+      renderItemsGrid();
+      updateSummaryUI();
+    });
+
+    document.getElementById('receiptBtn').addEventListener('click', openReceipt);
+    document.getElementById('closeReceiptBtn').addEventListener('click', closeReceipt);
+    document.getElementById('copyReceiptBtn').addEventListener('click', copyReceiptText);
+    document.getElementById('receiptModal').addEventListener('click', e => {
+      if (e.target.id === 'receiptModal') closeReceipt();
+    });
+
+    // --- Init ---
+    renderGroups();
+    renderCategoryTabs();
+    renderItemsGrid();
+    updateSummaryUI();
+    tryLoadLiveData();
+  </script>
+</body>
+</html>
