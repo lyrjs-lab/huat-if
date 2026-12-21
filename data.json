@@ -6,13 +6,13 @@
       "label": "6-Month (BS26125F)",
       "yieldPct": 2.18,
       "monthly": 90.83,
-      "note": "17 Dec 2026 auction · Bi-weekly"
+      "note": "17 Dec 2026 auction \u00b7 Bi-weekly"
     },
     "1y": {
       "label": "1-Year (BY26103X)",
       "yieldPct": 1.92,
       "monthly": 80.0,
-      "note": "15 Oct 2026 auction · Quarterly"
+      "note": "15 Oct 2026 auction \u00b7 Quarterly"
     }
   },
   "ssb": {
@@ -21,7 +21,38 @@
     "yr1Pct": 1.87,
     "yr10Pct": 2.64,
     "monthly": 92.5,
-    "note": "SBJAN27 (GX27010V): 2.22% p.a. 10-yr avg (Yr 1: 1.87% → Yr 10: 2.64%). Renewed monthly · $200k cap."
+    "note": "SBJAN27 (GX27010V): 2.22% p.a. 10-yr avg (Yr 1: 1.87% \u2192 Yr 10: 2.64%). Renewed monthly \u00b7 $200k cap."
   },
-  "updatedAt": "20 Dec 2026"
+  "updatedAt": "21 Dec 2026",
+  "sgxPrices": {
+    "dbs": 59.3,
+    "ocbc": 24.34,
+    "uob": 33.51,
+    "singtel": 4.2,
+    "sia": 6.74,
+    "sgx": 20.05,
+    "keppel": 8.5,
+    "ste": 8.96,
+    "sci": 6.35,
+    "wilmar": 2.83,
+    "cict": 2.2,
+    "kdcreit": 2.02,
+    "clar": 2.12,
+    "mlt": 1.0,
+    "mit": 1.63,
+    "fct": 2.09,
+    "flct": 0.77,
+    "suntec": 1.24,
+    "cli": 2.19,
+    "cdl": 6.13,
+    "uol": 6.89,
+    "genting": 0.54,
+    "venture": 14.21,
+    "shengsiong": 2.04,
+    "netlink": 0.92,
+    "comfort": 1.2,
+    "thaibev": 0.41,
+    "yzj": 4.42,
+    "stietf": 4.81
+  }
 }
