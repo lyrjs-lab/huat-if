@@ -54,6 +54,7 @@ SGX_TICKERS = {
     "comfort": "C52.SI",
     "thaibev": "Y92.SI",
     "yzj": "BS6.SI",
+    "stietf": "ES3.SI",
 }
 
 HEADERS = {
