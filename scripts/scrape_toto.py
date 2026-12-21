@@ -21,7 +21,7 @@ TOTO_URLS = [
 ]
 
 # MAS public pages for T-Bills and Singapore Savings Bonds
-MAS_TBILL_URL = "https://www.mas.gov.sg/bonds-and-bills/singapore-government-t-bills"
+MAS_TBILL_URL = "https://www.mas.gov.sg/bonds-and-bills/singapore-government-t-bills-information-for-individuals"
 MAS_SSB_URL = "https://www.mas.gov.sg/bonds-and-bills/singapore-savings-bonds"
 
 # SGX stock IDs mapped to Yahoo Finance tickers for previous week's market-close price
@@ -86,10 +86,11 @@ def parse_jackpot_and_date(html: str):
     soup = BeautifulSoup(html, "html.parser")
     text = " ".join(soup.get_text(" ", strip=True).split())
 
-    # Look for "Next Draw ... $<amount>" patterns
+    # Look for "Next Jackpot $amount" first (Singapore Pools' current layout)
     jackpot = None
     jackpot_patterns = [
-        r"Next Draw[^$]{0,160}\$\s?([\d,]+)",
+        r"Next\s+Jackpot[^$]{0,80}\$\s?([\d,]+)",
+        r"Next\s+Draw[^$]{0,160}\$\s?([\d,]+)",
         r"Group\s*1[^$]{0,80}est\.?\s*\$\s?([\d,]+)",
         r"estimated\s+jackpot[^$]{0,60}\$\s?([\d,]+)",
     ]
@@ -102,10 +103,10 @@ def parse_jackpot_and_date(html: str):
                 jackpot = candidate
                 break
 
-    # Look for a weekday + date near "Next Draw" (e.g. "Mon, 21 Dec 2026")
+    # Look for a weekday + date near "Next Draw" (e.g. "Thu, 24 Dec 2026")
     draw_date = None
     date_match = re.search(
-        r"Next Draw.{0,80}?\b((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s+\d{1,2}\s+"
+        r"Next\s+Draw.{0,80}?\b((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s+\d{1,2}\s+"
         r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec))",
         text,
         re.IGNORECASE,
