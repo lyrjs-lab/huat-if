@@ -16,6 +16,7 @@ from bs4 import BeautifulSoup
 
 # Singapore Pools public TOTO results / next draw page
 TOTO_URLS = [
+    "https://www.singaporepools.com.sg/DataFileArchive/Lottery/Output/toto_next_draw_estimate_en.html",
     "https://www.singaporepools.com.sg/en/product/Pages/toto_results.aspx",
     "https://www.singaporepools.com.sg/en/product/sr/Pages/toto_results.aspx",
 ]
@@ -93,6 +94,7 @@ def parse_jackpot_and_date(html: str):
         r"Next\s+Draw[^$]{0,160}\$\s?([\d,]+)",
         r"Group\s*1[^$]{0,80}est\.?\s*\$\s?([\d,]+)",
         r"estimated\s+jackpot[^$]{0,60}\$\s?([\d,]+)",
+        r"\$\s?([\d,]+)\s*(?:est|estimated)\b",
     ]
     for pattern in jackpot_patterns:
         match = re.search(pattern, text, re.IGNORECASE)
@@ -103,16 +105,19 @@ def parse_jackpot_and_date(html: str):
                 jackpot = candidate
                 break
 
-    # Look for a weekday + date near "Next Draw" (e.g. "Thu, 24 Dec 2026")
+    # Look for a weekday + date near "Next Draw" or standalone (e.g. "Thu, 24 Dec 2026")
     draw_date = None
-    date_match = re.search(
+    date_patterns = [
         r"Next\s+Draw.{0,80}?\b((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s+\d{1,2}\s+"
         r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec))",
-        text,
-        re.IGNORECASE,
-    )
-    if date_match:
-        draw_date = date_match.group(1).replace(",", "")
+        r"\b((?:Mon|Tue|Wed|Thu|Fri|Sat|Sun),?\s+\d{1,2}\s+"
+        r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec))",
+    ]
+    for pattern in date_patterns:
+        date_match = re.search(pattern, text, re.IGNORECASE)
+        if date_match:
+            draw_date = date_match.group(1).replace(",", "")
+            break
 
     return jackpot, draw_date
 
@@ -280,6 +285,7 @@ def main():
     # 1. Fetch Singapore Pools TOTO next draw
     jackpot = None
     draw_date = None
+    last_snippet = ""
     for url in TOTO_URLS:
         try:
             resp = requests.get(url, headers=HEADERS, timeout=20)
@@ -287,6 +293,8 @@ def main():
             jackpot, draw_date = parse_jackpot_and_date(resp.text)
             if jackpot:
                 break
+            soup = BeautifulSoup(resp.text, "html.parser")
+            last_snippet = " ".join(soup.get_text(" ", strip=True).split())[:300]
         except Exception as exc:
             print(f"Warning: failed to fetch {url}: {exc}")
 
@@ -300,6 +308,8 @@ def main():
             changed = True
     else:
         print("Could not reliably parse next jackpot; keeping existing TOTO values.")
+        if last_snippet:
+            print(f"Debug TOTO snippet: {last_snippet}")
 
     # 2. Fetch MAS T-Bills (6-Month & 1-Year)
     new_tbills = parse_mas_tbills(existing.get("tbills", {}))
