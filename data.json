@@ -1,6 +1,6 @@
 {
-  "liveJackpot": 2500000,
-  "liveDrawLabel": "Thu 24 Dec (Est. $2.5M)",
+  "liveJackpot": 4500000,
+  "liveDrawLabel": "Mon 28 Dec (Est. $4.5M)",
   "tbills": {
     "6m": {
       "label": "6-Month (BS26125F)",
@@ -23,7 +23,7 @@
     "monthly": 92.5,
     "note": "SBJAN27 (GX27010V): 2.22% p.a. 10-yr avg (Yr 1: 1.87% \u2192 Yr 10: 2.64%). Renewed monthly \u00b7 $200k cap."
   },
-  "updatedAt": "21 Dec 2026",
+  "updatedAt": "24 Dec 2026",
   "sgxPrices": {
     "dbs": 59.3,
     "ocbc": 24.34,
